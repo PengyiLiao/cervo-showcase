@@ -2,8 +2,8 @@
   "_说明": "这个文件是网站上的数字、场景、视频卡片、任务表、难度例子、metadata 和设备参数。怎么改见 README.md。改完点 Commit changes，1 到 2 分钟后网站自动更新。",
   "stats": {
     "hard_pct": 93.7,
-    "l1": 17,
-    "sites": 107,
+    "l1": 20,
+    "sites": 249,
     "operators": "100+",
     "days": 14,
     "first_day": "2026-10-29",
@@ -11,7 +11,8 @@
     "first_day_en": "Oct 29",
     "last_day_en": "Nov 11, 2026",
     "task_ids": 237,
-    "sites_en": 64
+    "sites_en": 64,
+    "sites_recorded": 107
   },
   "scenes": [
     {
@@ -39,6 +40,14 @@
         {
           "en": "Electronics Shop",
           "zh": "电子产品店"
+        },
+        {
+          "en": "Instrument Repair",
+          "zh": "器械维修"
+        },
+        {
+          "en": "Scooter Repair Shop",
+          "zh": "踏板车维修店铺"
         }
       ],
       "eps": [
@@ -123,161 +132,7 @@
           "l1": "Repair Services"
         }
       ],
-      "sites": 23
-    },
-    {
-      "l1": "Food and Beverage",
-      "zh": "餐饮",
-      "slug": "food-and-beverage",
-      "task_count": 27,
-      "venues": [
-        {
-          "en": "Cake Shop",
-          "zh": "蛋糕店"
-        },
-        {
-          "en": "Coffee Shop",
-          "zh": "咖啡店"
-        }
-      ],
-      "eps": [
-        {
-          "video": "v/b63e185d.mp4",
-          "poster": "p/b63e185d.jpg",
-          "dur": 330,
-          "lv": "hard",
-          "task_id": "cake_assembly_and_frosting",
-          "task_zh": "蛋糕夹层抹面",
-          "task_en": "Cake assembly and frosting",
-          "desc_zh": "工人在手机上核对订单，用圆形切模切出圆形海绵蛋糕片，然后在海绵蛋糕层之间铺上芒果和奶油，并用抹刀给蛋糕抹面。",
-          "desc_en": "Worker checks a phone order, cuts sponge rounds with a ring cutter, then layers mango and cream between sponge layers and frosts the cake with a spatula.",
-          "reason_zh": "本段大部分时间是切圆形海绵蛋糕片、用刀切芒果，以及在转台上用抹刀铺奶油分层并抹平。这些精细的工具操作符合客户认可为高难度的蛋糕组装和食材准备。",
-          "reason_en": "Most of the episode is cutting sponge rounds, slicing mango with a knife, and layering and smoothing cream with a palette knife on a turntable. This precise tool work matches the cake assembly and ingredient prep that the client accepts as hard.",
-          "skill": "Food Preparation & Cooking",
-          "skill_zh": "食品制作与烹饪",
-          "job": "Cake decorator",
-          "job_zh": "蛋糕裱花师",
-          "l2": "Cake Shop",
-          "l2_zh": "蛋糕店",
-          "l1": "Food and Beverage"
-        },
-        {
-          "video": "v/0b0d5125.mp4",
-          "poster": "p/0b0d5125.jpg",
-          "dur": 334,
-          "lv": "hard",
-          "task_id": "cake_decorating",
-          "task_zh": "蛋糕裱花装饰",
-          "task_en": "Cake decorating",
-          "desc_zh": "蛋糕裱花师用抹刀和裱花袋，在两个已抹好奶油的蛋糕上刮掉并重新挤出奶油旋花装饰，然后把边缘抹平。",
-          "desc_en": "Cake decorator scrapes off and re-pipes swirl cream decorations on two cream-covered cakes using a palette knife and piping bag, then smooths edges.",
-          "reason_zh": "本片段大部分时间是用裱花袋和抹刀精细制作旋花装饰，包括修正和重做装饰，这与蛋糕裱花类工作的困难评级相符。",
-          "reason_en": "Most of the episode is precise piping and palette-knife work on swirl decorations. This includes correcting and redoing the decoration, which matches the hard rating for cake decorating with piping.",
-          "skill": "Food Preparation & Cooking",
-          "skill_zh": "食品制作与烹饪",
-          "job": "Cake decorator",
-          "job_zh": "蛋糕裱花师",
-          "l2": "Cake Shop",
-          "l2_zh": "蛋糕店",
-          "l1": "Food and Beverage"
-        },
-        {
-          "video": "v/2c47611c.mp4",
-          "poster": "p/2c47611c.jpg",
-          "dur": 343,
-          "lv": "hard",
-          "task_id": "bakery_ingredient_prep",
-          "task_zh": "烘焙备料",
-          "task_en": "Bakery ingredient prep",
-          "desc_zh": "烘焙师从搅拌机的搅拌缸里舀出黄油酥粒馅料，装进塑料裱花袋，然后用刮板把馅料往下推压，并封好袋子备用。",
-          "desc_en": "Baker scoops butter-crumb filling from the mixer bowl into a plastic piping bag, then uses scrapers to push the filling down and seal the bag for later use.",
-          "reason_zh": "本段大部分时间是食材准备：用刮板和刮刀往裱花袋里装料并压实。在食材准备中使用工具评为困难，在困难和中等之间拿不准时选择较高等级。",
-          "reason_en": "Most of the episode is ingredient prep: filling and compacting a piping bag with a scraper and spatula. Tool use in ingredient prep is rated hard, and when unsure between hard and medium the higher level is chosen.",
-          "skill": "Food Preparation & Cooking",
-          "skill_zh": "食品制作与烹饪",
-          "job": "Baker",
-          "job_zh": "烘焙师",
-          "l2": "Cake Shop",
-          "l2_zh": "蛋糕店",
-          "l1": "Food and Beverage"
-        }
-      ],
-      "sites": 17
-    },
-    {
-      "l1": "Clothing and Fashion",
-      "zh": "服装与时尚",
-      "slug": "clothing-and-fashion",
-      "task_count": 15,
-      "venues": [
-        {
-          "en": "Alterations Studio",
-          "zh": "改衣工作室"
-        }
-      ],
-      "eps": [
-        {
-          "video": "v/26f92a2f.mp4",
-          "poster": "p/26f92a2f.jpg",
-          "dur": 330,
-          "lv": "hard",
-          "task_id": "garment_sewing_repair_and_alteration",
-          "task_zh": "服装缝制与修改",
-          "task_en": "Garment sewing repair and alteration",
-          "desc_zh": "裁缝检查并折叠一件黑色衣服，用熨斗熨烫棕色布片，然后在锁边机上给布片边缘锁边。",
-          "desc_en": "Tailor inspects and folds a black garment, presses brown fabric pieces with an iron, then overlock-serges their edges at the serger machine.",
-          "reason_zh": "本段大部分时间在用锁边机给布料边缘锁边。这是精细的机器作业，需要经过训练才能沿缝线引导布料，并辅以熨斗熨烫。",
-          "reason_en": "Most of the episode is spent overlock-serging fabric edges. This is precision machine work that needs trained guidance of the fabric along the seam, supported by pressing with an iron.",
-          "skill": "Clothing & Laundry",
-          "skill_zh": "服装与洗衣",
-          "job": "Tailor / seamstress",
-          "job_zh": "裁缝",
-          "l2": "Alterations Studio",
-          "l2_zh": "改衣工作室",
-          "l1": "Clothing and Fashion"
-        },
-        {
-          "video": "v/0581bd20.mp4",
-          "poster": "p/0581bd20.jpg",
-          "dur": 331,
-          "lv": "hard",
-          "task_id": "garment_fabric_cutting",
-          "task_zh": "面料测量裁剪",
-          "task_en": "Garment fabric cutting",
-          "desc_zh": "裁缝在裁剪台上铺开并折好新的红色布料，用木尺和划粉测量、标记，然后用大剪刀裁出衣片。",
-          "desc_en": "Tailor spreads and folds new red fabric on the cutting table, measures and marks it with a wooden ruler and chalk, then cuts garment pieces with shears.",
-          "reason_zh": "主要活动是铺布、用尺子和划粉测量标记，以及用大剪刀裁剪。布料裁剪属于客户认可的高难度工作，需要精准度和对工具的控制。",
-          "reason_en": "The main activity is fabric layout, measuring and marking with a ruler and chalk, and cutting with shears. Fabric cutting is client-accepted hard work that needs precision and tool control.",
-          "skill": "Clothing & Laundry",
-          "skill_zh": "服装与洗衣",
-          "job": "Tailor / seamstress",
-          "job_zh": "裁缝",
-          "l2": "Alterations Studio",
-          "l2_zh": "改衣工作室",
-          "l1": "Clothing and Fashion"
-        },
-        {
-          "video": "v/24e17022.mp4",
-          "poster": "p/24e17022.jpg",
-          "dur": 350,
-          "lv": "hard",
-          "task_id": "garment_ironing_pressing",
-          "task_zh": "服装熨烫",
-          "task_en": "Garment ironing pressing",
-          "desc_zh": "裁缝用手持熨斗沿卡纸模板熨压灰色里布裁片，然后在缝纫机旁把熨好的里布装到黑色衣服上并用手调整。",
-          "desc_en": "Tailor presses grey lining pieces around a card template with a hand iron, then fits and hand-adjusts the pressed lining onto a black garment at the sewing machine.",
-          "reason_zh": "本段大部分时间是精确的熨烫工作。工人沿着模板折叠并熨压里布缝份，使其成为固定形状，这需要熟练的工具控制。随后把这些裁片装到衣服上。",
-          "reason_en": "Most of the episode is precise iron work. The worker folds and presses lining seam allowances around a template to a set shape, which takes skilled tool control. Fitting the pieces onto the garment follows.",
-          "skill": "Clothing & Laundry",
-          "skill_zh": "服装与洗衣",
-          "job": "Tailor / seamstress",
-          "job_zh": "裁缝",
-          "l2": "Alterations Studio",
-          "l2_zh": "改衣工作室",
-          "l1": "Clothing and Fashion"
-        }
-      ],
-      "sites": 14
+      "sites": 36
     },
     {
       "l1": "Retail and Consumer Goods",
@@ -296,6 +151,22 @@
         {
           "en": "Flower Shop",
           "zh": "花店"
+        },
+        {
+          "en": "Electronics Shop",
+          "zh": "手机数码店"
+        },
+        {
+          "en": "Retail Store",
+          "zh": "零售商店"
+        },
+        {
+          "en": "Furniture Store",
+          "zh": "家具商店"
+        },
+        {
+          "en": "Pet Store",
+          "zh": "宠物商店"
         }
       ],
       "eps": [
@@ -360,7 +231,7 @@
           "l1": "Retail and Consumer Goods"
         }
       ],
-      "sites": 10
+      "sites": 36
     },
     {
       "l1": "Beauty and Personal Care",
@@ -379,6 +250,14 @@
         {
           "en": "Nail Salon",
           "zh": "美甲店"
+        },
+        {
+          "en": "Salon",
+          "zh": "美发美容"
+        },
+        {
+          "en": "Personal Care",
+          "zh": "个人护理"
         }
       ],
       "eps": [
@@ -423,94 +302,94 @@
           "l1": "Beauty and Personal Care"
         }
       ],
-      "sites": 9
+      "sites": 30
     },
     {
-      "l1": "Education and Training",
-      "zh": "教育培训",
-      "slug": "education-and-training",
-      "task_count": 22,
+      "l1": "Clothing and Fashion",
+      "zh": "服装与时尚",
+      "slug": "clothing-and-fashion",
+      "task_count": 15,
       "venues": [
         {
-          "en": "Dental Prosthetist",
-          "zh": "义齿技工室"
+          "en": "Alterations Studio",
+          "zh": "改衣工作室"
         },
         {
-          "en": "Medical Clinic",
-          "zh": "医疗诊室"
+          "en": "Clothing Store",
+          "zh": "服装店"
         },
         {
-          "en": "Nail Salon",
-          "zh": "美甲店"
+          "en": "Sewing Factory",
+          "zh": "缝纫工厂"
         },
         {
-          "en": "Auto Repair",
-          "zh": "汽车维修"
+          "en": "Garment Workshop",
+          "zh": "服装加工"
         }
       ],
       "eps": [
         {
-          "video": "v/235e05a7.mp4",
-          "poster": "p/235e05a7.jpg",
-          "dur": 332,
+          "video": "v/26f92a2f.mp4",
+          "poster": "p/26f92a2f.jpg",
+          "dur": 330,
           "lv": "hard",
-          "task_id": "dental_wax_tooth_carving",
-          "task_zh": "牙齿蜡型雕刻",
-          "task_en": "Dental wax tooth carving",
-          "desc_zh": "在牙科实训工作台上，用加热的雕刻器械和酒精灯在牙科石膏模型上堆蜡并雕刻蜡牙。",
-          "desc_en": "Building up and carving wax teeth on a dental stone model with heated carving instruments and an alcohol lamp at a dental training workstation.",
-          "reason_zh": "整个过程的主要活动是在模型上用加热的牙科器械精确堆蜡和雕刻牙齿，客户认可该活动属于高难度。",
-          "reason_en": "The main activity throughout is precise wax tooth build-up and carving with heated dental instruments on a model, which the client accepts as hard.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Dental prosthetist",
-          "job_zh": "义齿技师",
-          "l2": "Dental Prosthetist",
-          "l2_zh": "义齿技工室",
-          "l1": "Education and Training"
+          "task_id": "garment_sewing_repair_and_alteration",
+          "task_zh": "服装缝制与修改",
+          "task_en": "Garment sewing repair and alteration",
+          "desc_zh": "裁缝检查并折叠一件黑色衣服，用熨斗熨烫棕色布片，然后在锁边机上给布片边缘锁边。",
+          "desc_en": "Tailor inspects and folds a black garment, presses brown fabric pieces with an iron, then overlock-serges their edges at the serger machine.",
+          "reason_zh": "本段大部分时间在用锁边机给布料边缘锁边。这是精细的机器作业，需要经过训练才能沿缝线引导布料，并辅以熨斗熨烫。",
+          "reason_en": "Most of the episode is spent overlock-serging fabric edges. This is precision machine work that needs trained guidance of the fabric along the seam, supported by pressing with an iron.",
+          "skill": "Clothing & Laundry",
+          "skill_zh": "服装与洗衣",
+          "job": "Tailor / seamstress",
+          "job_zh": "裁缝",
+          "l2": "Alterations Studio",
+          "l2_zh": "改衣工作室",
+          "l1": "Clothing and Fashion"
         },
         {
-          "video": "v/976e5ede.mp4",
-          "poster": "p/976e5ede.jpg",
-          "dur": 329,
-          "lv": "hard",
-          "task_id": "iv_infusion_manikin_practice",
-          "task_zh": "静脉输液模拟练习",
-          "task_en": "IV infusion manikin practice",
-          "desc_zh": "在模拟人前臂上练习静脉穿刺：固定手臂，将针头刺入静脉，并调整和固定输液管。",
-          "desc_en": "Practicing IV needle insertion on a manikin forearm: stabilizing the arm, inserting the needle into the vein, and adjusting and securing the infusion tubing.",
-          "reason_zh": "全程主要活动是在静脉上精确进针并调整位置，这是一项需要训练、精细控制和安全判断的临床技术。",
-          "reason_en": "The main activity throughout is precise IV needle insertion and positioning on a vein, a clinical technique needing training, fine control and safety judgement.",
-          "skill": "Healthcare & Caregiving",
-          "skill_zh": "医疗护理",
-          "job": "Nursing assistant",
-          "job_zh": "护理员",
-          "l2": "Medical Clinic",
-          "l2_zh": "医疗诊室",
-          "l1": "Education and Training"
-        },
-        {
-          "video": "v/74be8a3c.mp4",
-          "poster": "p/74be8a3c.jpg",
+          "video": "v/0581bd20.mp4",
+          "poster": "p/0581bd20.jpg",
           "dur": 331,
           "lv": "hard",
-          "task_id": "haircutting",
-          "task_zh": "理发剪发",
-          "task_en": "Haircutting",
-          "desc_zh": "在美发培训学校，一名学员用剪刀和梳子对假人头的长直发进行分区、梳理和修剪，剪出齐长的一刀切发型。",
-          "desc_en": "A trainee sections, combs and cuts long straight hair on a mannequin head with scissors and comb to create a blunt one-length cut at a hairdressing training school.",
-          "reason_zh": "整个过程的主要活动是精细剪发。学员用梳子和剪刀将头发分区，保持张力拿住发片，剪出笔直的引导线，这需要经过训练的技法以及对长度和均匀度的判断。",
-          "reason_en": "The main activity throughout is a precision haircut. The trainee uses comb and scissors to section hair, hold it at tension and cut straight guide lines, which needs trained technique and judgement of length and evenness.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Barber",
-          "job_zh": "理发师",
-          "l2": "Nail Salon",
-          "l2_zh": "美甲店",
-          "l1": "Education and Training"
+          "task_id": "garment_fabric_cutting",
+          "task_zh": "面料测量裁剪",
+          "task_en": "Garment fabric cutting",
+          "desc_zh": "裁缝在裁剪台上铺开并折好新的红色布料，用木尺和划粉测量、标记，然后用大剪刀裁出衣片。",
+          "desc_en": "Tailor spreads and folds new red fabric on the cutting table, measures and marks it with a wooden ruler and chalk, then cuts garment pieces with shears.",
+          "reason_zh": "主要活动是铺布、用尺子和划粉测量标记，以及用大剪刀裁剪。布料裁剪属于客户认可的高难度工作，需要精准度和对工具的控制。",
+          "reason_en": "The main activity is fabric layout, measuring and marking with a ruler and chalk, and cutting with shears. Fabric cutting is client-accepted hard work that needs precision and tool control.",
+          "skill": "Clothing & Laundry",
+          "skill_zh": "服装与洗衣",
+          "job": "Tailor / seamstress",
+          "job_zh": "裁缝",
+          "l2": "Alterations Studio",
+          "l2_zh": "改衣工作室",
+          "l1": "Clothing and Fashion"
+        },
+        {
+          "video": "v/24e17022.mp4",
+          "poster": "p/24e17022.jpg",
+          "dur": 350,
+          "lv": "hard",
+          "task_id": "garment_ironing_pressing",
+          "task_zh": "服装熨烫",
+          "task_en": "Garment ironing pressing",
+          "desc_zh": "裁缝用手持熨斗沿卡纸模板熨压灰色里布裁片，然后在缝纫机旁把熨好的里布装到黑色衣服上并用手调整。",
+          "desc_en": "Tailor presses grey lining pieces around a card template with a hand iron, then fits and hand-adjusts the pressed lining onto a black garment at the sewing machine.",
+          "reason_zh": "本段大部分时间是精确的熨烫工作。工人沿着模板折叠并熨压里布缝份，使其成为固定形状，这需要熟练的工具控制。随后把这些裁片装到衣服上。",
+          "reason_en": "Most of the episode is precise iron work. The worker folds and presses lining seam allowances around a template to a set shape, which takes skilled tool control. Fitting the pieces onto the garment follows.",
+          "skill": "Clothing & Laundry",
+          "skill_zh": "服装与洗衣",
+          "job": "Tailor / seamstress",
+          "job_zh": "裁缝",
+          "l2": "Alterations Studio",
+          "l2_zh": "改衣工作室",
+          "l1": "Clothing and Fashion"
         }
       ],
-      "sites": 6
+      "sites": 28
     },
     {
       "l1": "Automotive and Transport",
@@ -521,6 +400,30 @@
         {
           "en": "Auto Repair",
           "zh": "汽车维修"
+        },
+        {
+          "en": "Scooter Repair Shop",
+          "zh": "踏板车维修店铺"
+        },
+        {
+          "en": "Car Wash",
+          "zh": "汽车清洗"
+        },
+        {
+          "en": "Bicycle Repair",
+          "zh": "自行车维修"
+        },
+        {
+          "en": "Gas Station",
+          "zh": "加油站"
+        },
+        {
+          "en": "Auto Detailing and Repair",
+          "zh": "汽车美容维修"
+        },
+        {
+          "en": "Car Detailing",
+          "zh": "汽车精细清洁"
         }
       ],
       "eps": [
@@ -585,117 +488,193 @@
           "l1": "Automotive and Transport"
         }
       ],
-      "sites": 6
+      "sites": 26
     },
     {
-      "l1": "Healthcare and Pharmacy",
-      "zh": "医疗与药房",
-      "slug": "healthcare-and-pharmacy",
-      "task_count": 14,
+      "l1": "Food and Beverage",
+      "zh": "餐饮",
+      "slug": "food-and-beverage",
+      "task_count": 27,
       "venues": [
+        {
+          "en": "Cake Shop",
+          "zh": "蛋糕店"
+        },
+        {
+          "en": "Coffee Shop",
+          "zh": "咖啡店"
+        },
+        {
+          "en": "Restaurant",
+          "zh": "餐馆小吃"
+        },
+        {
+          "en": "Bread Bakery",
+          "zh": "面包烘焙店"
+        }
+      ],
+      "eps": [
+        {
+          "video": "v/b63e185d.mp4",
+          "poster": "p/b63e185d.jpg",
+          "dur": 330,
+          "lv": "hard",
+          "task_id": "cake_assembly_and_frosting",
+          "task_zh": "蛋糕夹层抹面",
+          "task_en": "Cake assembly and frosting",
+          "desc_zh": "工人在手机上核对订单，用圆形切模切出圆形海绵蛋糕片，然后在海绵蛋糕层之间铺上芒果和奶油，并用抹刀给蛋糕抹面。",
+          "desc_en": "Worker checks a phone order, cuts sponge rounds with a ring cutter, then layers mango and cream between sponge layers and frosts the cake with a spatula.",
+          "reason_zh": "本段大部分时间是切圆形海绵蛋糕片、用刀切芒果，以及在转台上用抹刀铺奶油分层并抹平。这些精细的工具操作符合客户认可为高难度的蛋糕组装和食材准备。",
+          "reason_en": "Most of the episode is cutting sponge rounds, slicing mango with a knife, and layering and smoothing cream with a palette knife on a turntable. This precise tool work matches the cake assembly and ingredient prep that the client accepts as hard.",
+          "skill": "Food Preparation & Cooking",
+          "skill_zh": "食品制作与烹饪",
+          "job": "Cake decorator",
+          "job_zh": "蛋糕裱花师",
+          "l2": "Cake Shop",
+          "l2_zh": "蛋糕店",
+          "l1": "Food and Beverage"
+        },
+        {
+          "video": "v/0b0d5125.mp4",
+          "poster": "p/0b0d5125.jpg",
+          "dur": 334,
+          "lv": "hard",
+          "task_id": "cake_decorating",
+          "task_zh": "蛋糕裱花装饰",
+          "task_en": "Cake decorating",
+          "desc_zh": "蛋糕裱花师用抹刀和裱花袋，在两个已抹好奶油的蛋糕上刮掉并重新挤出奶油旋花装饰，然后把边缘抹平。",
+          "desc_en": "Cake decorator scrapes off and re-pipes swirl cream decorations on two cream-covered cakes using a palette knife and piping bag, then smooths edges.",
+          "reason_zh": "本片段大部分时间是用裱花袋和抹刀精细制作旋花装饰，包括修正和重做装饰，这与蛋糕裱花类工作的困难评级相符。",
+          "reason_en": "Most of the episode is precise piping and palette-knife work on swirl decorations. This includes correcting and redoing the decoration, which matches the hard rating for cake decorating with piping.",
+          "skill": "Food Preparation & Cooking",
+          "skill_zh": "食品制作与烹饪",
+          "job": "Cake decorator",
+          "job_zh": "蛋糕裱花师",
+          "l2": "Cake Shop",
+          "l2_zh": "蛋糕店",
+          "l1": "Food and Beverage"
+        },
+        {
+          "video": "v/2c47611c.mp4",
+          "poster": "p/2c47611c.jpg",
+          "dur": 343,
+          "lv": "hard",
+          "task_id": "bakery_ingredient_prep",
+          "task_zh": "烘焙备料",
+          "task_en": "Bakery ingredient prep",
+          "desc_zh": "烘焙师从搅拌机的搅拌缸里舀出黄油酥粒馅料，装进塑料裱花袋，然后用刮板把馅料往下推压，并封好袋子备用。",
+          "desc_en": "Baker scoops butter-crumb filling from the mixer bowl into a plastic piping bag, then uses scrapers to push the filling down and seal the bag for later use.",
+          "reason_zh": "本段大部分时间是食材准备：用刮板和刮刀往裱花袋里装料并压实。在食材准备中使用工具评为困难，在困难和中等之间拿不准时选择较高等级。",
+          "reason_en": "Most of the episode is ingredient prep: filling and compacting a piping bag with a scraper and spatula. Tool use in ingredient prep is rated hard, and when unsure between hard and medium the higher level is chosen.",
+          "skill": "Food Preparation & Cooking",
+          "skill_zh": "食品制作与烹饪",
+          "job": "Baker",
+          "job_zh": "烘焙师",
+          "l2": "Cake Shop",
+          "l2_zh": "蛋糕店",
+          "l1": "Food and Beverage"
+        }
+      ],
+      "sites": 24
+    },
+    {
+      "l1": "Education and Training",
+      "zh": "教育培训",
+      "slug": "education-and-training",
+      "task_count": 22,
+      "venues": [
+        {
+          "en": "Dental Prosthetist",
+          "zh": "义齿技工室"
+        },
         {
           "en": "Medical Clinic",
           "zh": "医疗诊室"
+        },
+        {
+          "en": "Nail Salon",
+          "zh": "美甲店"
+        },
+        {
+          "en": "Auto Repair",
+          "zh": "汽车维修"
+        },
+        {
+          "en": "Vocational Training",
+          "zh": "职业实训"
+        },
+        {
+          "en": "Electronics Repair Bench",
+          "zh": "电子设备维修工作台"
+        },
+        {
+          "en": "Cooking School",
+          "zh": "烹饪学校"
         }
       ],
       "eps": [
         {
-          "video": "v/76c35348.mp4",
-          "poster": "p/76c35348.jpg",
+          "video": "v/235e05a7.mp4",
+          "poster": "p/235e05a7.jpg",
           "dur": 332,
           "lv": "hard",
-          "task_id": "electronic_device_disassembly_and_assembly",
-          "task_zh": "电子电气设备拆装",
-          "task_en": "Electronic device disassembly and assembly",
-          "desc_zh": "在一台已打开的医疗设备内重新安装电路板，重新连接内部线路和连接器，并查看手机上的照片作为参考。",
-          "desc_en": "Reseating a circuit board and reconnecting internal wiring and connectors inside an opened medical device, checking a phone photo for reference.",
-          "reason_zh": "主要活动是电路板维修。工作人员用螺丝刀在设备内部重新安装电路板并装上小型导线连接器，同时对照参考照片检查结果。客户将电路板维修认可为高难度。",
-          "reason_en": "The main activity is circuit board repair. The worker reseats boards and fits small wire connectors inside the device with a screwdriver, checking the result against reference photos. The client accepts circuit board repair as hard.",
-          "skill": "Electronics & Diagnostics",
-          "skill_zh": "电子与诊断",
-          "job": "Caregiver",
-          "job_zh": "护工",
-          "l2": "Medical Clinic",
-          "l2_zh": "医疗诊室",
-          "l1": "Healthcare and Pharmacy"
+          "task_id": "dental_wax_tooth_carving",
+          "task_zh": "牙齿蜡型雕刻",
+          "task_en": "Dental wax tooth carving",
+          "desc_zh": "在牙科实训工作台上，用加热的雕刻器械和酒精灯在牙科石膏模型上堆蜡并雕刻蜡牙。",
+          "desc_en": "Building up and carving wax teeth on a dental stone model with heated carving instruments and an alcohol lamp at a dental training workstation.",
+          "reason_zh": "整个过程的主要活动是在模型上用加热的牙科器械精确堆蜡和雕刻牙齿，客户认可该活动属于高难度。",
+          "reason_en": "The main activity throughout is precise wax tooth build-up and carving with heated dental instruments on a model, which the client accepts as hard.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Dental prosthetist",
+          "job_zh": "义齿技师",
+          "l2": "Dental Prosthetist",
+          "l2_zh": "义齿技工室",
+          "l1": "Education and Training"
         },
         {
-          "video": "v/a30ab761.mp4",
-          "poster": "p/a30ab761.jpg",
-          "dur": 334,
+          "video": "v/976e5ede.mp4",
+          "poster": "p/976e5ede.jpg",
+          "dur": 329,
           "lv": "hard",
-          "task_id": "electronic_device_disassembly_and_assembly",
-          "task_zh": "电子电气设备拆装",
-          "task_en": "Electronic device disassembly and assembly",
-          "desc_zh": "工作人员在床上拆解一台电疗医疗设备，用螺丝刀拧下螺丝，从机壳中取出电源模块和主电路板。",
-          "desc_en": "Worker disassembles an electrotherapy medical device on a bed, unscrewing and removing the power module and main circuit board from the enclosure with a screwdriver.",
-          "reason_zh": "本片段大部分时间是在拆解一台电子医疗设备。这需要用螺丝刀精细处理小螺丝和电路板，并小心处理线路，失误有损坏设备的风险。",
-          "reason_en": "Most of the episode is taking apart an electronic medical device. This needs precise screwdriver work on small screws and circuit boards and careful wire handling, where mistakes risk damage.",
-          "skill": "Repair & Maintenance",
-          "skill_zh": "维修保养",
-          "job": "Caregiver",
-          "job_zh": "护工",
+          "task_id": "iv_infusion_manikin_practice",
+          "task_zh": "静脉输液模拟练习",
+          "task_en": "IV infusion manikin practice",
+          "desc_zh": "在模拟人前臂上练习静脉穿刺：固定手臂，将针头刺入静脉，并调整和固定输液管。",
+          "desc_en": "Practicing IV needle insertion on a manikin forearm: stabilizing the arm, inserting the needle into the vein, and adjusting and securing the infusion tubing.",
+          "reason_zh": "全程主要活动是在静脉上精确进针并调整位置，这是一项需要训练、精细控制和安全判断的临床技术。",
+          "reason_en": "The main activity throughout is precise IV needle insertion and positioning on a vein, a clinical technique needing training, fine control and safety judgement.",
+          "skill": "Healthcare & Caregiving",
+          "skill_zh": "医疗护理",
+          "job": "Nursing assistant",
+          "job_zh": "护理员",
           "l2": "Medical Clinic",
           "l2_zh": "医疗诊室",
-          "l1": "Healthcare and Pharmacy"
-        }
-      ],
-      "sites": 4
-    },
-    {
-      "l1": "Cleaning and Sanitation",
-      "zh": "清洁与洗衣",
-      "slug": "cleaning-and-sanitation",
-      "task_count": 2,
-      "venues": [
-        {
-          "en": "Laundry Shop",
-          "zh": "洗衣店"
-        }
-      ],
-      "eps": [
-        {
-          "video": "v/67c964e8.mp4",
-          "poster": "p/67c964e8.jpg",
-          "dur": 1122.5,
-          "lv": "hard",
-          "task_id": "garment_sewing_repair_and_alteration",
-          "task_zh": "服装缝制与修改",
-          "task_en": "Garment sewing repair and alteration",
-          "desc_zh": "工人手工拆下并更换一件红色反光夹克的拉链，用工业缝纫机缝上，然后把夹克叠好放到货架上。",
-          "desc_en": "Worker unpicks and replaces the zipper on a red reflective jacket by hand, sews it on with an industrial sewing machine, then folds and shelves the jacket.",
-          "reason_zh": "视频大部分时间是精细的服装修补。工人用拆缝工具和钳子拆下并对齐拉链，然后用工业缝纫机缝上，这需要裁缝技能和精确度。",
-          "reason_en": "Most of the episode is precise garment repair. The worker removes and aligns a zipper with seam tools and pliers, then stitches it with an industrial sewing machine, which needs tailoring skill and accuracy.",
-          "skill": "Clothing & Laundry",
-          "skill_zh": "服装与洗衣",
-          "job": "Dry cleaner worker",
-          "job_zh": "干洗店员工",
-          "l2": "Laundry Shop",
-          "l2_zh": "洗衣店",
-          "l1": "Cleaning and Sanitation"
+          "l1": "Education and Training"
         },
         {
-          "video": "v/c90c2cac.mp4",
-          "poster": "p/c90c2cac.jpg",
-          "dur": 1038,
+          "video": "v/74be8a3c.mp4",
+          "poster": "p/74be8a3c.jpg",
+          "dur": 331,
           "lv": "hard",
-          "task_id": "garment_sewing_repair_and_alteration",
-          "task_zh": "服装缝制与修改",
-          "task_en": "Garment sewing repair and alteration",
-          "desc_zh": "工人在改衣工位剪下白色条纹带，用工业缝纫机、剪刀和手针缝合将其缝到黑色裤子上。",
-          "desc_en": "Worker cuts white stripe tape and sews it onto black trousers using an industrial sewing machine, scissors and hand needle stitching at the alteration station.",
-          "reason_zh": "本段大部分内容是改衣。工人用剪刀剪带子，在缝纫机针下引导布料，穿针并手工缝合。这是精细的专业工作，出错就得返工。",
-          "reason_en": "Most of the episode is garment alteration. The worker cuts tape with scissors, guides fabric under a sewing machine needle, threads needles and hand-stitches. This is precise trade work where mistakes would mean rework.",
-          "skill": "Clothing & Laundry",
-          "skill_zh": "服装与洗衣",
-          "job": "Dry cleaner worker",
-          "job_zh": "干洗店员工",
-          "l2": "Laundry Shop",
-          "l2_zh": "洗衣店",
-          "l1": "Cleaning and Sanitation"
+          "task_id": "haircutting",
+          "task_zh": "理发剪发",
+          "task_en": "Haircutting",
+          "desc_zh": "在美发培训学校，一名学员用剪刀和梳子对假人头的长直发进行分区、梳理和修剪，剪出齐长的一刀切发型。",
+          "desc_en": "A trainee sections, combs and cuts long straight hair on a mannequin head with scissors and comb to create a blunt one-length cut at a hairdressing training school.",
+          "reason_zh": "整个过程的主要活动是精细剪发。学员用梳子和剪刀将头发分区，保持张力拿住发片，剪出笔直的引导线，这需要经过训练的技法以及对长度和均匀度的判断。",
+          "reason_en": "The main activity throughout is a precision haircut. The trainee uses comb and scissors to section hair, hold it at tension and cut straight guide lines, which needs trained technique and judgement of length and evenness.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Barber",
+          "job_zh": "理发师",
+          "l2": "Nail Salon",
+          "l2_zh": "美甲店",
+          "l1": "Education and Training"
         }
       ],
-      "sites": 3
+      "sites": 13
     },
     {
       "l1": "Creative Workshops",
@@ -706,6 +685,10 @@
         {
           "en": "Handcraft Workshop",
           "zh": "手工艺工坊"
+        },
+        {
+          "en": "Craft Studio",
+          "zh": "手工艺工作室"
         }
       ],
       "eps": [
@@ -750,62 +733,7 @@
           "l1": "Creative Workshops"
         }
       ],
-      "sites": 2
-    },
-    {
-      "l1": "Printing and Design",
-      "zh": "印刷与设计",
-      "slug": "printing-and-design",
-      "task_count": 12,
-      "venues": [
-        {
-          "en": "Print Shop",
-          "zh": "印刷厂"
-        }
-      ],
-      "eps": [
-        {
-          "video": "v/e09d8983.mp4",
-          "poster": "p/e09d8983.jpg",
-          "dur": 328,
-          "lv": "hard",
-          "task_id": "packaging_sample_box_making",
-          "task_zh": "包装样盒制作",
-          "task_en": "Packaging sample box making",
-          "desc_zh": "工人给印刷纸和白纸上胶，把灰板放到纸上，然后包边并压实，制作硬质包装样品盒盖。",
-          "desc_en": "Worker glues printed and white paper sheets, lays grey board panels onto them, and wraps and presses the edges to make rigid packaging sample covers.",
-          "reason_zh": "主要活动是手工制作硬盒盒盖。需要将板片精确对齐贴在上过胶的纸上，包边、折边，并用手工工具压实，一旦对不齐就要返工。",
-          "reason_en": "The main activity is hand-building rigid box covers. It needs precise alignment of board panels on glued paper, wrapping and folding the edges, and pressing with a hand tool, where misalignment means rework.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Production worker",
-          "job_zh": "生产工人",
-          "l2": "Print Shop",
-          "l2_zh": "印刷厂",
-          "l1": "Printing and Design"
-        },
-        {
-          "video": "v/a028d2a7.mp4",
-          "poster": "p/a028d2a7.jpg",
-          "dur": 343,
-          "lv": "hard",
-          "task_id": "packaging_dieline_design_and_plotter_cutting",
-          "task_zh": "包装刀版设计与切割",
-          "task_en": "Packaging dieline design and plotter cutting",
-          "desc_zh": "工人在电脑上修改包装刀线切割文件，取来金卡板并用胶带固定在平板切割机上，然后运行切割并进行监看。",
-          "desc_en": "Worker edits a packaging dieline cut file on the computer, fetches and tapes gold board sheets onto a flatbed plotter, then runs and monitors the cuts.",
-          "reason_zh": "主要活动是操作精密平板切割机：修改切割文件，对齐纸张并用胶带固定，用尺子测量，启动切割。操作精密切割机（包括设置和取料）算作困难。",
-          "reason_en": "The main activity is operating a precision flatbed cutting plotter: editing the cut file, aligning and taping sheets, measuring with a ruler and starting the cuts. Operating a precision cutter, including setup and fetching material, counts as hard.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Production worker",
-          "job_zh": "生产工人",
-          "l2": "Print Shop",
-          "l2_zh": "印刷厂",
-          "l1": "Printing and Design"
-        }
-      ],
-      "sites": 2
+      "sites": 9
     },
     {
       "l1": "Construction and Hardware",
@@ -816,6 +744,18 @@
         {
           "en": "Renovation Company",
           "zh": "装修公司"
+        },
+        {
+          "en": "Locksmith",
+          "zh": "锁匠服务店"
+        },
+        {
+          "en": "Construction Site",
+          "zh": "施工场地"
+        },
+        {
+          "en": "Door and Window Workshop",
+          "zh": "门窗加工"
         }
       ],
       "eps": [
@@ -880,86 +820,125 @@
           "l1": "Construction and Hardware"
         }
       ],
-      "sites": 2
+      "sites": 9
     },
     {
-      "l1": "Laboratory / Scientific",
-      "zh": "实验室",
-      "slug": "laboratory-scientific",
-      "task_count": 7,
+      "l1": "Healthcare and Pharmacy",
+      "zh": "医疗与药房",
+      "slug": "healthcare-and-pharmacy",
+      "task_count": 14,
       "venues": [
         {
-          "en": "Chemistry Laboratory",
-          "zh": "化学实验室"
+          "en": "Medical Clinic",
+          "zh": "医疗诊室"
         },
         {
-          "en": "Wet Lab",
-          "zh": "湿实验室"
+          "en": "Pharmacy",
+          "zh": "药店"
         }
       ],
       "eps": [
         {
-          "video": "v/1d4cc538.mp4",
-          "poster": "p/1d4cc538.jpg",
-          "dur": 335,
+          "video": "v/76c35348.mp4",
+          "poster": "p/76c35348.jpg",
+          "dur": 332,
           "lv": "hard",
-          "task_id": "chemistry_lab_experiment",
-          "task_zh": "化学实验操作",
-          "task_en": "Chemistry lab experiment",
-          "desc_zh": "实验员在化学实验台上用滴管和洗瓶向试管和烧杯中分装有颜色的植物指示剂提取液和试剂,并观察颜色反应。",
-          "desc_en": "Lab technician dispenses colored plant-indicator extracts and reagents with droppers and a wash bottle into test tubes and beakers, observing color reactions at a chemistry bench.",
-          "reason_zh": "本段大部分是用滴管和移液管向试管中精确分装试剂。这是使用实验工具配制试剂,需要控制用量并留意反应。",
-          "reason_en": "Most of the episode is precise dropper and pipette dispensing of reagents into test tubes. This is reagent prep with lab tools, and it needs controlled volumes and attention to the reactions.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Lab technician",
-          "job_zh": "实验员",
-          "l2": "Chemistry Laboratory",
-          "l2_zh": "化学实验室",
-          "l1": "Laboratory / Scientific"
+          "task_id": "electronic_device_disassembly_and_assembly",
+          "task_zh": "电子电气设备拆装",
+          "task_en": "Electronic device disassembly and assembly",
+          "desc_zh": "在一台已打开的医疗设备内重新安装电路板，重新连接内部线路和连接器，并查看手机上的照片作为参考。",
+          "desc_en": "Reseating a circuit board and reconnecting internal wiring and connectors inside an opened medical device, checking a phone photo for reference.",
+          "reason_zh": "主要活动是电路板维修。工作人员用螺丝刀在设备内部重新安装电路板并装上小型导线连接器，同时对照参考照片检查结果。客户将电路板维修认可为高难度。",
+          "reason_en": "The main activity is circuit board repair. The worker reseats boards and fits small wire connectors inside the device with a screwdriver, checking the result against reference photos. The client accepts circuit board repair as hard.",
+          "skill": "Electronics & Diagnostics",
+          "skill_zh": "电子与诊断",
+          "job": "Caregiver",
+          "job_zh": "护工",
+          "l2": "Medical Clinic",
+          "l2_zh": "医疗诊室",
+          "l1": "Healthcare and Pharmacy"
         },
         {
-          "video": "v/aa8c0640.mp4",
-          "poster": "p/aa8c0640.jpg",
-          "dur": 333,
+          "video": "v/a30ab761.mp4",
+          "poster": "p/a30ab761.jpg",
+          "dur": 334,
           "lv": "hard",
-          "task_id": "lab_tissue_sample_preparation",
-          "task_zh": "组织样本处理",
-          "task_en": "Lab tissue sample preparation",
-          "desc_zh": "在实验用纸上用剪刀和镊子切割小鼠肺组织，用分析天平称量组织块，然后将其转移到放在冰上的已标记离心管中。",
-          "desc_en": "Cuts mouse lung tissue on lab paper with scissors and forceps, weighs pieces on an analytical balance, and transfers them into labeled tubes kept on ice.",
-          "reason_zh": "本段大部分时间是用剪刀和镊子精确切割组织，并用分析天平称重。这是需要实验室培训的精细样品处理操作。",
-          "reason_en": "Most of the episode is precise tissue cutting with scissors and forceps, plus weighing on an analytical balance. This is careful sample handling that needs lab training.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Lab technician",
-          "job_zh": "实验员",
-          "l2": "Wet Lab",
-          "l2_zh": "湿实验室",
-          "l1": "Laboratory / Scientific"
-        },
-        {
-          "video": "v/c6394c57.mp4",
-          "poster": "p/c6394c57.jpg",
-          "dur": 333,
-          "lv": "hard",
-          "task_id": "lab_tissue_sample_preparation",
-          "task_zh": "组织样本处理",
-          "task_en": "Lab tissue sample preparation",
-          "desc_zh": "将裂解液移入置于冰上、已贴标签的小鼠肺组织管中，加入珠子，在管架上盖好管盖，然后将样品装袋放入冰箱冷冻。",
-          "desc_en": "Pipetting lysis buffer into labeled mouse lung tissue tubes kept on ice, adding beads, capping tubes in racks, then bagging samples for the freezer.",
-          "reason_zh": "本段大部分时间是用微量移液器精确地将裂解液分装到置于冰上的小样品管中。这需要实验操作技能、准确的加样量以及细致的样品追踪，以避免出错。",
-          "reason_en": "Most of the episode is precise micropipette dispensing of lysis buffer into small sample tubes on ice. This needs lab technique, correct volumes and careful sample tracking to avoid errors.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Lab technician",
-          "job_zh": "实验员",
-          "l2": "Wet Lab",
-          "l2_zh": "湿实验室",
-          "l1": "Laboratory / Scientific"
+          "task_id": "electronic_device_disassembly_and_assembly",
+          "task_zh": "电子电气设备拆装",
+          "task_en": "Electronic device disassembly and assembly",
+          "desc_zh": "工作人员在床上拆解一台电疗医疗设备，用螺丝刀拧下螺丝，从机壳中取出电源模块和主电路板。",
+          "desc_en": "Worker disassembles an electrotherapy medical device on a bed, unscrewing and removing the power module and main circuit board from the enclosure with a screwdriver.",
+          "reason_zh": "本片段大部分时间是在拆解一台电子医疗设备。这需要用螺丝刀精细处理小螺丝和电路板，并小心处理线路，失误有损坏设备的风险。",
+          "reason_en": "Most of the episode is taking apart an electronic medical device. This needs precise screwdriver work on small screws and circuit boards and careful wire handling, where mistakes risk damage.",
+          "skill": "Repair & Maintenance",
+          "skill_zh": "维修保养",
+          "job": "Caregiver",
+          "job_zh": "护工",
+          "l2": "Medical Clinic",
+          "l2_zh": "医疗诊室",
+          "l1": "Healthcare and Pharmacy"
         }
       ],
-      "sites": 2
+      "sites": 7
+    },
+    {
+      "l1": "Cleaning and Sanitation",
+      "zh": "清洁与洗衣",
+      "slug": "cleaning-and-sanitation",
+      "task_count": 2,
+      "venues": [
+        {
+          "en": "Laundry Shop",
+          "zh": "洗衣店"
+        },
+        {
+          "en": "Cleaning Service",
+          "zh": "清洁服务"
+        }
+      ],
+      "eps": [
+        {
+          "video": "v/67c964e8.mp4",
+          "poster": "p/67c964e8.jpg",
+          "dur": 1122.5,
+          "lv": "hard",
+          "task_id": "garment_sewing_repair_and_alteration",
+          "task_zh": "服装缝制与修改",
+          "task_en": "Garment sewing repair and alteration",
+          "desc_zh": "工人手工拆下并更换一件红色反光夹克的拉链，用工业缝纫机缝上，然后把夹克叠好放到货架上。",
+          "desc_en": "Worker unpicks and replaces the zipper on a red reflective jacket by hand, sews it on with an industrial sewing machine, then folds and shelves the jacket.",
+          "reason_zh": "视频大部分时间是精细的服装修补。工人用拆缝工具和钳子拆下并对齐拉链，然后用工业缝纫机缝上，这需要裁缝技能和精确度。",
+          "reason_en": "Most of the episode is precise garment repair. The worker removes and aligns a zipper with seam tools and pliers, then stitches it with an industrial sewing machine, which needs tailoring skill and accuracy.",
+          "skill": "Clothing & Laundry",
+          "skill_zh": "服装与洗衣",
+          "job": "Dry cleaner worker",
+          "job_zh": "干洗店员工",
+          "l2": "Laundry Shop",
+          "l2_zh": "洗衣店",
+          "l1": "Cleaning and Sanitation"
+        },
+        {
+          "video": "v/c90c2cac.mp4",
+          "poster": "p/c90c2cac.jpg",
+          "dur": 1038,
+          "lv": "hard",
+          "task_id": "garment_sewing_repair_and_alteration",
+          "task_zh": "服装缝制与修改",
+          "task_en": "Garment sewing repair and alteration",
+          "desc_zh": "工人在改衣工位剪下白色条纹带，用工业缝纫机、剪刀和手针缝合将其缝到黑色裤子上。",
+          "desc_en": "Worker cuts white stripe tape and sews it onto black trousers using an industrial sewing machine, scissors and hand needle stitching at the alteration station.",
+          "reason_zh": "本段大部分内容是改衣。工人用剪刀剪带子，在缝纫机针下引导布料，穿针并手工缝合。这是精细的专业工作，出错就得返工。",
+          "reason_en": "Most of the episode is garment alteration. The worker cuts tape with scissors, guides fabric under a sewing machine needle, threads needles and hand-stitches. This is precise trade work where mistakes would mean rework.",
+          "skill": "Clothing & Laundry",
+          "skill_zh": "服装与洗衣",
+          "job": "Dry cleaner worker",
+          "job_zh": "干洗店员工",
+          "l2": "Laundry Shop",
+          "l2_zh": "洗衣店",
+          "l1": "Cleaning and Sanitation"
+        }
+      ],
+      "sites": 6
     },
     {
       "l1": "Agriculture and Farming",
@@ -970,6 +949,10 @@
         {
           "en": "Garden Centre",
           "zh": "园艺苗圃"
+        },
+        {
+          "en": "Agriculture Farm",
+          "zh": "农业农场"
         }
       ],
       "eps": [
@@ -1034,7 +1017,149 @@
           "l1": "Agriculture and Farming"
         }
       ],
-      "sites": 2
+      "sites": 5
+    },
+    {
+      "l1": "Sports and Recreation",
+      "zh": "体育与休闲",
+      "slug": "sports-and-recreation",
+      "task_count": 1,
+      "venues": [
+        {
+          "en": "Badminton Store",
+          "zh": "羽毛球店"
+        },
+        {
+          "en": "Sporting Goods",
+          "zh": "体育用品店"
+        }
+      ],
+      "eps": [
+        {
+          "video": "v/4b53325b.mp4",
+          "poster": "p/4b53325b.jpg",
+          "dur": 349.8,
+          "lv": "hard",
+          "task_id": "badminton_racket_stringing",
+          "task_zh": "羽毛球拍穿线",
+          "task_en": "Badminton racket stringing",
+          "desc_zh": "工人为固定在穿线机上的羽毛球拍手工编织红色球线，拉线、夹线并调整横线和竖线。",
+          "desc_en": "Worker weaves red string through a badminton racket mounted on a stringing machine, pulling, clamping and adjusting the crosses and mains by hand.",
+          "reason_zh": "本段大部分时间是在穿线机上为球拍穿线。工人使用夹线钳，按顺序精确编织球线并保持拉力均匀，这属于手艺技能，出错就得重新穿线。",
+          "reason_en": "Most of the episode is stringing a racket on a stringing machine. The worker uses clamps, weaves the strings precisely in sequence and keeps the tension even, which is trade skill where mistakes mean restringing.",
+          "skill": "Repair & Maintenance",
+          "skill_zh": "维修保养",
+          "job": "Handyman",
+          "job_zh": "杂务维修工",
+          "l2": "Badminton Store",
+          "l2_zh": "羽毛球店",
+          "l1": "Sports and Recreation"
+        },
+        {
+          "video": "v/d27fa476.mp4",
+          "poster": "p/d27fa476.jpg",
+          "dur": 458.6,
+          "lv": "hard",
+          "task_id": "badminton_racket_stringing",
+          "task_zh": "羽毛球拍穿线",
+          "task_en": "Badminton racket stringing",
+          "desc_zh": "工人将一支羽毛球拍固定在穿线机上，然后将球线穿过拍框的穿线孔进行编织和拉紧，为球拍重新穿线。",
+          "desc_en": "Worker mounts a badminton racket on a stringing machine, then weaves and pulls the string through the frame grommets to restring it.",
+          "reason_zh": "整段的主要活动是在夹持式穿线机上进行技术性的球拍穿线。需要准确地将线穿过细小的穿线孔，按正确顺序编织，并进行对拉力敏感的设置，出错会导致返工或损坏拍框。",
+          "reason_en": "The main activity throughout is technical racket stringing on a clamp-mount machine. It needs precise threading through small grommets, correct weave order and a tension-sensitive setup, where mistakes cause rework or frame damage.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Handyman",
+          "job_zh": "杂务维修工",
+          "l2": "Badminton Store",
+          "l2_zh": "羽毛球店",
+          "l1": "Sports and Recreation"
+        }
+      ],
+      "sites": 5
+    },
+    {
+      "l1": "Laboratory / Scientific",
+      "zh": "实验室",
+      "slug": "laboratory-scientific",
+      "task_count": 7,
+      "venues": [
+        {
+          "en": "Chemistry Laboratory",
+          "zh": "化学实验室"
+        },
+        {
+          "en": "Wet Lab",
+          "zh": "湿实验室"
+        },
+        {
+          "en": "Laboratory Workspace",
+          "zh": "实验室工作区"
+        }
+      ],
+      "eps": [
+        {
+          "video": "v/1d4cc538.mp4",
+          "poster": "p/1d4cc538.jpg",
+          "dur": 335,
+          "lv": "hard",
+          "task_id": "chemistry_lab_experiment",
+          "task_zh": "化学实验操作",
+          "task_en": "Chemistry lab experiment",
+          "desc_zh": "实验员在化学实验台上用滴管和洗瓶向试管和烧杯中分装有颜色的植物指示剂提取液和试剂,并观察颜色反应。",
+          "desc_en": "Lab technician dispenses colored plant-indicator extracts and reagents with droppers and a wash bottle into test tubes and beakers, observing color reactions at a chemistry bench.",
+          "reason_zh": "本段大部分是用滴管和移液管向试管中精确分装试剂。这是使用实验工具配制试剂,需要控制用量并留意反应。",
+          "reason_en": "Most of the episode is precise dropper and pipette dispensing of reagents into test tubes. This is reagent prep with lab tools, and it needs controlled volumes and attention to the reactions.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Lab technician",
+          "job_zh": "实验员",
+          "l2": "Chemistry Laboratory",
+          "l2_zh": "化学实验室",
+          "l1": "Laboratory / Scientific"
+        },
+        {
+          "video": "v/aa8c0640.mp4",
+          "poster": "p/aa8c0640.jpg",
+          "dur": 333,
+          "lv": "hard",
+          "task_id": "lab_tissue_sample_preparation",
+          "task_zh": "组织样本处理",
+          "task_en": "Lab tissue sample preparation",
+          "desc_zh": "在实验用纸上用剪刀和镊子切割小鼠肺组织，用分析天平称量组织块，然后将其转移到放在冰上的已标记离心管中。",
+          "desc_en": "Cuts mouse lung tissue on lab paper with scissors and forceps, weighs pieces on an analytical balance, and transfers them into labeled tubes kept on ice.",
+          "reason_zh": "本段大部分时间是用剪刀和镊子精确切割组织，并用分析天平称重。这是需要实验室培训的精细样品处理操作。",
+          "reason_en": "Most of the episode is precise tissue cutting with scissors and forceps, plus weighing on an analytical balance. This is careful sample handling that needs lab training.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Lab technician",
+          "job_zh": "实验员",
+          "l2": "Wet Lab",
+          "l2_zh": "湿实验室",
+          "l1": "Laboratory / Scientific"
+        },
+        {
+          "video": "v/c6394c57.mp4",
+          "poster": "p/c6394c57.jpg",
+          "dur": 333,
+          "lv": "hard",
+          "task_id": "lab_tissue_sample_preparation",
+          "task_zh": "组织样本处理",
+          "task_en": "Lab tissue sample preparation",
+          "desc_zh": "将裂解液移入置于冰上、已贴标签的小鼠肺组织管中，加入珠子，在管架上盖好管盖，然后将样品装袋放入冰箱冷冻。",
+          "desc_en": "Pipetting lysis buffer into labeled mouse lung tissue tubes kept on ice, adding beads, capping tubes in racks, then bagging samples for the freezer.",
+          "reason_zh": "本段大部分时间是用微量移液器精确地将裂解液分装到置于冰上的小样品管中。这需要实验操作技能、准确的加样量以及细致的样品追踪，以避免出错。",
+          "reason_en": "Most of the episode is precise micropipette dispensing of lysis buffer into small sample tubes on ice. This needs lab technique, correct volumes and careful sample tracking to avoid errors.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Lab technician",
+          "job_zh": "实验员",
+          "l2": "Wet Lab",
+          "l2_zh": "湿实验室",
+          "l1": "Laboratory / Scientific"
+        }
+      ],
+      "sites": 4
     },
     {
       "l1": "Hospitality",
@@ -1109,6 +1234,65 @@
           "l1": "Hospitality"
         }
       ],
+      "sites": 4
+    },
+    {
+      "l1": "Printing and Design",
+      "zh": "印刷与设计",
+      "slug": "printing-and-design",
+      "task_count": 12,
+      "venues": [
+        {
+          "en": "Print Shop",
+          "zh": "印刷厂"
+        },
+        {
+          "en": "Sign and Print Shop",
+          "zh": "广告设计"
+        }
+      ],
+      "eps": [
+        {
+          "video": "v/e09d8983.mp4",
+          "poster": "p/e09d8983.jpg",
+          "dur": 328,
+          "lv": "hard",
+          "task_id": "packaging_sample_box_making",
+          "task_zh": "包装样盒制作",
+          "task_en": "Packaging sample box making",
+          "desc_zh": "工人给印刷纸和白纸上胶，把灰板放到纸上，然后包边并压实，制作硬质包装样品盒盖。",
+          "desc_en": "Worker glues printed and white paper sheets, lays grey board panels onto them, and wraps and presses the edges to make rigid packaging sample covers.",
+          "reason_zh": "主要活动是手工制作硬盒盒盖。需要将板片精确对齐贴在上过胶的纸上，包边、折边，并用手工工具压实，一旦对不齐就要返工。",
+          "reason_en": "The main activity is hand-building rigid box covers. It needs precise alignment of board panels on glued paper, wrapping and folding the edges, and pressing with a hand tool, where misalignment means rework.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Production worker",
+          "job_zh": "生产工人",
+          "l2": "Print Shop",
+          "l2_zh": "印刷厂",
+          "l1": "Printing and Design"
+        },
+        {
+          "video": "v/a028d2a7.mp4",
+          "poster": "p/a028d2a7.jpg",
+          "dur": 343,
+          "lv": "hard",
+          "task_id": "packaging_dieline_design_and_plotter_cutting",
+          "task_zh": "包装刀版设计与切割",
+          "task_en": "Packaging dieline design and plotter cutting",
+          "desc_zh": "工人在电脑上修改包装刀线切割文件，取来金卡板并用胶带固定在平板切割机上，然后运行切割并进行监看。",
+          "desc_en": "Worker edits a packaging dieline cut file on the computer, fetches and tapes gold board sheets onto a flatbed plotter, then runs and monitors the cuts.",
+          "reason_zh": "主要活动是操作精密平板切割机：修改切割文件，对齐纸张并用胶带固定，用尺子测量，启动切割。操作精密切割机（包括设置和取料）算作困难。",
+          "reason_en": "The main activity is operating a precision flatbed cutting plotter: editing the cut file, aligning and taping sheets, measuring with a ruler and starting the cuts. Operating a precision cutter, including setup and fetching material, counts as hard.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Production worker",
+          "job_zh": "生产工人",
+          "l2": "Print Shop",
+          "l2_zh": "印刷厂",
+          "l1": "Printing and Design"
+        }
+      ],
       "sites": 2
     },
     {
@@ -1120,6 +1304,10 @@
         {
           "en": "Electromechanical Workshop",
           "zh": "机电车间"
+        },
+        {
+          "en": "Mechanical Workshop",
+          "zh": "机械车间"
         }
       ],
       "eps": [
@@ -1184,61 +1372,48 @@
           "l1": "Energy and Utilities"
         }
       ],
+      "sites": 2
+    },
+    {
+      "l1": "Warehousing and Logistics",
+      "zh": "仓储与物流",
+      "slug": "warehousing-and-logistics",
+      "task_count": 0,
+      "venues": [
+        {
+          "en": "Storage Room",
+          "zh": "储藏房间"
+        }
+      ],
+      "eps": [],
       "sites": 1
     },
     {
-      "l1": "Sports and Recreation",
-      "zh": "体育与休闲",
-      "slug": "sports-and-recreation",
-      "task_count": 1,
+      "l1": "Industrial Manufacturing",
+      "zh": "工业制造",
+      "slug": "industrial-manufacturing",
+      "task_count": 0,
       "venues": [
         {
-          "en": "Badminton Store",
-          "zh": "羽毛球店"
+          "en": "CNC Machining Facility",
+          "zh": "数控加工"
         }
       ],
-      "eps": [
+      "eps": [],
+      "sites": 1
+    },
+    {
+      "l1": "Biopharmaceutical and Life Sciences Manufacturing",
+      "zh": "生物制药与生命科学",
+      "slug": "biopharmaceutical-and-life-sciences-manufacturing",
+      "task_count": 0,
+      "venues": [
         {
-          "video": "v/4b53325b.mp4",
-          "poster": "p/4b53325b.jpg",
-          "dur": 349.8,
-          "lv": "hard",
-          "task_id": "badminton_racket_stringing",
-          "task_zh": "羽毛球拍穿线",
-          "task_en": "Badminton racket stringing",
-          "desc_zh": "工人为固定在穿线机上的羽毛球拍手工编织红色球线，拉线、夹线并调整横线和竖线。",
-          "desc_en": "Worker weaves red string through a badminton racket mounted on a stringing machine, pulling, clamping and adjusting the crosses and mains by hand.",
-          "reason_zh": "本段大部分时间是在穿线机上为球拍穿线。工人使用夹线钳，按顺序精确编织球线并保持拉力均匀，这属于手艺技能，出错就得重新穿线。",
-          "reason_en": "Most of the episode is stringing a racket on a stringing machine. The worker uses clamps, weaves the strings precisely in sequence and keeps the tension even, which is trade skill where mistakes mean restringing.",
-          "skill": "Repair & Maintenance",
-          "skill_zh": "维修保养",
-          "job": "Handyman",
-          "job_zh": "杂务维修工",
-          "l2": "Badminton Store",
-          "l2_zh": "羽毛球店",
-          "l1": "Sports and Recreation"
-        },
-        {
-          "video": "v/d27fa476.mp4",
-          "poster": "p/d27fa476.jpg",
-          "dur": 458.6,
-          "lv": "hard",
-          "task_id": "badminton_racket_stringing",
-          "task_zh": "羽毛球拍穿线",
-          "task_en": "Badminton racket stringing",
-          "desc_zh": "工人将一支羽毛球拍固定在穿线机上，然后将球线穿过拍框的穿线孔进行编织和拉紧，为球拍重新穿线。",
-          "desc_en": "Worker mounts a badminton racket on a stringing machine, then weaves and pulls the string through the frame grommets to restring it.",
-          "reason_zh": "整段的主要活动是在夹持式穿线机上进行技术性的球拍穿线。需要准确地将线穿过细小的穿线孔，按正确顺序编织，并进行对拉力敏感的设置，出错会导致返工或损坏拍框。",
-          "reason_en": "The main activity throughout is technical racket stringing on a clamp-mount machine. It needs precise threading through small grommets, correct weave order and a tension-sensitive setup, where mistakes cause rework or frame damage.",
-          "skill": "Tool Use & Technical Manipulation",
-          "skill_zh": "工具使用与技术操作",
-          "job": "Handyman",
-          "job_zh": "杂务维修工",
-          "l2": "Badminton Store",
-          "l2_zh": "羽毛球店",
-          "l1": "Sports and Recreation"
+          "en": "Laboratory Workspace",
+          "zh": "实验室工作区"
         }
       ],
+      "eps": [],
       "sites": 1
     }
   ],

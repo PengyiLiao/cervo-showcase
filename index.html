@@ -511,22 +511,22 @@ function render(DATA) {
 
   // hero numbers: breadth of collection, never inventory hours
   const tiles = [
-    [S.sites, "个采集地点", "Recording sites"],
+    [S.sites, "个申报采集场所", "Registered recording sites"],
     [S.operators, "位真实从业者", "Working professionals"],
     [S.l1, "个一级场景", "L1 scenes"],
     [`${S.hard_pct}%`, "难度为 hard", "Rated hard"],
   ];
   document.getElementById("stats").innerHTML = tiles.map(([v, zh, en]) => `<div class="stat"><b>${v}</b><div class="label">${bi(zh, en)}</div></div>`).join("");
   document.getElementById("stats-note").innerHTML = bi(
-    `采集地点是我们三个第一视角项目的合计，同一家店只算一次；左侧各场景的地点数也按三个项目合计。下面的样片和任务表来自其中一个项目（${S.sites_en} 个地点）。`,
-    `Recording sites are the total across our three egocentric projects, each place counted once; the per-scene site counts cover all three as well. The sample clips and task table below come from one of them (${S.sites_en} sites).`);
+    `采集场所是我们四个第一视角项目向客户申报的场所合计，同一家店只算一次，其中 ${S.sites_recorded} 个已有录制数据；左侧各场景的场所数和场所类型也按四个项目合计。下面的样片和任务表来自其中一个项目（${S.sites_en} 个地点）。`,
+    `Sites are the total registered with clients across our four egocentric projects, each place counted once; ${S.sites_recorded} of them already have recordings. Per-scene site counts and venue types cover all four projects. The sample clips and task table below come from one of them (${S.sites_en} sites).`);
 
   // case library
   let current = null; // null = all scenes
   let listed = [];
   const maxSites = Math.max(...scenes.map((s) => s.sites || 0));
   const navBtn = (key, zh, en, sites) => `<button type="button" class="scene-btn" data-key="${key}">
-      <span class="n">${bi(esc(zh), esc(en))}</span>${sites != null ? `<span class="h">${bi(`${sites} 个地点`, `${sites} ${sites === 1 ? "site" : "sites"}`)}</span>` : ""}
+      <span class="n">${bi(esc(zh), esc(en))}</span>${sites != null ? `<span class="h">${bi(`${sites} 个场所`, `${sites} ${sites === 1 ? "site" : "sites"}`)}</span>` : ""}
       ${sites != null ? `<i style="--w:${(sites / maxSites * 100).toFixed(1)}%"></i>` : ""}</button>`;
   document.getElementById("scene-nav").innerHTML =
     `<div class="label">${bi(`${S.l1} 个一级场景`, `${S.l1} L1 scenes`)}</div>` +
@@ -555,17 +555,20 @@ function render(DATA) {
     const venues = document.getElementById("lib-venues");
     if (current) {
       title.innerHTML = bi(esc(current.zh), esc(current.l1));
-      meta.innerHTML = bi(`${current.sites} 个采集地点 · ${current.task_count} 种任务`,
-        `${current.sites} recording ${current.sites === 1 ? "site" : "sites"} · ${current.task_count} task types`);
+      meta.innerHTML = current.eps.length
+        ? bi(`${current.sites} 个申报场所 · ${current.task_count} 种任务`, `${current.sites} registered ${current.sites === 1 ? "site" : "sites"} · ${current.task_count} task types`)
+        : bi(`${current.sites} 个申报场所 · 暂无公开样片`, `${current.sites} registered ${current.sites === 1 ? "site" : "sites"} · no public clips yet`);
       venues.innerHTML = current.venues.map((v) => `<span>${bi(esc(v.zh || v.en), esc(v.en))}</span>`).join("");
     } else {
       title.innerHTML = bi("全部场景", "All scenes");
-      meta.innerHTML = bi(`${listed.length} 段示例 · 来自 ${scenes.length} 个场景`, `${listed.length} sample clips from ${scenes.length} scenes`);
+      const withClips = scenes.filter((s) => s.eps.length).length;
+      meta.innerHTML = bi(`${listed.length} 段示例 · 来自 ${withClips} 个场景`, `${listed.length} sample clips from ${withClips} scenes`);
       venues.innerHTML = "";
     }
     const box = document.getElementById("lib-cards");
     box.querySelectorAll("video").forEach((v) => io && io.unobserve(v));
-    box.innerHTML = listed.map((e, i) => card(e, i, !current)).join("");
+    box.innerHTML = listed.length ? listed.map((e, i) => card(e, i, !current)).join("")
+      : `<p class="lede">${bi("这个场景已有申报场所，公开样片还在整理中；需要样本可以直接联系我们。", "Sites in this scene are registered; public clips are still being prepared. Contact us for samples.")}</p>`;
     box.dataset.list = "lib";
     watchVideos(box);
   }
