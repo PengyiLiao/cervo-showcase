@@ -511,15 +511,15 @@ function render(DATA) {
 
   // hero numbers: breadth of collection, never inventory hours
   const tiles = [
-    [S.sites, "个申报采集场所", "Registered recording sites"],
+    [S.sites_display || S.sites, "个采集场所", "Recording locations"],
     [S.operators, "位真实从业者", "Working professionals"],
     [S.l1, "个一级场景", "L1 scenes"],
     [`${S.hard_pct}%`, "难度为 hard", "Rated hard"],
   ];
   document.getElementById("stats").innerHTML = tiles.map(([v, zh, en]) => `<div class="stat"><b>${v}</b><div class="label">${bi(zh, en)}</div></div>`).join("");
   document.getElementById("stats-note").innerHTML = bi(
-    `采集场所是我们四个第一视角项目向客户申报的场所合计，同一家店只算一次，其中 ${S.sites_recorded} 个已有录制数据；左侧各场景的场所数和场所类型也按四个项目合计。下面的样片和任务表来自其中一个项目（${S.sites_en} 个地点）。`,
-    `Sites are the total registered with clients across our four egocentric projects, each place counted once; ${S.sites_recorded} of them already have recordings. Per-scene site counts and venue types cover all four projects. The sample clips and task table below come from one of them (${S.sites_en} sites).`);
+    `左侧各场景的场所数和场所类型来自其中四个项目向客户申报的 ${S.sites_registered} 个场所（同一家店只算一次）。下面的样片和任务表来自其中一个项目（${S.sites_en} 个地点）。`,
+    `Per-scene site counts and venue types on the left come from the ${S.sites_registered} sites registered with clients across four of our projects, each place counted once. The sample clips and task table below come from one of them (${S.sites_en} sites).`);
 
   // case library
   let current = null; // null = all scenes
