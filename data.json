@@ -2283,7 +2283,7 @@
     }
   },
   "privacy": {
-    "_说明": "隐私打码区块。clips 按 group 分三组：head（头戴相机）、wrist（手腕相机）、plate（车牌，只放头戴视角）。网页上不放打码前的原片，也不写店名、地点、客户或供应商。",
+    "_说明": "去标识化（De-identification）区块，网址后缀 #privacy。clips 按 group 分三组：head（头戴相机）、wrist（手腕相机）、plate（车牌，只放头戴视角）。网页上不放打码前的原片，也不写店名、地点、客户或供应商。",
     "groups": {
       "head": {
         "zh": "头戴相机",
