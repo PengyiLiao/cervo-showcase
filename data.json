@@ -132,6 +132,26 @@
           "l2": "Phone Repair Shop",
           "l2_zh": "手机维修店",
           "l1": "Repair Services"
+        },
+        {
+          "video": "v/499a9861.mp4",
+          "poster": "p/499a9861.jpg",
+          "dur": 439,
+          "lv": "hard",
+          "task_id": "lcd_monitor_backlight_repair",
+          "task_zh": "液晶屏背光维修",
+          "task_en": "LCD backlight repair",
+          "desc_zh": "在维修台往LED背光灯条上焊接引线，通电检查是否点亮，然后收好灯条并整理工作区。",
+          "desc_en": "Soldering lead wires onto an LED backlight strip at a repair bench, powering it to check that it lights, then putting the strip and workspace away.",
+          "reason_zh": "本段大部分时间是用电烙铁和镊子把细导线精确焊到LED灯条的小焊盘上，之后通电测试是否点亮。",
+          "reason_en": "Most of the episode is precise soldering of thin wires onto small pads of an LED strip with a soldering iron and tweezers, followed by a power-on light test.",
+          "skill": "Electronics & Diagnostics",
+          "skill_zh": "电子与诊断",
+          "job": "Appliance repair technician",
+          "job_zh": "家电维修技师",
+          "l2": "Electronics Shop",
+          "l2_zh": "电子产品店",
+          "l1": "Repair Services"
         }
       ],
       "sites": 36
@@ -169,6 +189,10 @@
         {
           "en": "Pet Store",
           "zh": "宠物商店"
+        },
+        {
+          "en": "Fishing Shop",
+          "zh": "渔具店"
         }
       ],
       "eps": [
@@ -230,6 +254,26 @@
           "job_zh": "修表师",
           "l2": "Watch Store",
           "l2_zh": "钟表店",
+          "l1": "Retail and Consumer Goods"
+        },
+        {
+          "video": "v/a3caae58.mp4",
+          "poster": "p/a3caae58.jpg",
+          "dur": 379,
+          "lv": "hard",
+          "task_id": "fishing_rig_making",
+          "task_zh": "钓组绑制",
+          "task_en": "Fishing rig making",
+          "desc_zh": "工作人员坐在渔具店的玻璃柜台前，用手把鱼钩绑到鱼线上，制作绑好子线的钩组，然后把做好的钓组绕到泡沫线轴上。",
+          "desc_en": "Seated at the tackle shop's glass counter, the worker ties fishing hooks onto line by hand to make snelled hook rigs, then winds the finished rigs onto foam spools.",
+          "reason_zh": "本段大部分时间，工作人员都在用手给小鱼钩和细鱼线打结。这是对小零件的精细工作，需要行业技术，结打不好钓组就会失效，因此属于有技术含量的渔具绑制工作。",
+          "reason_en": "For most of the episode the worker ties knots on small hooks with fine line by hand. This is precise work on small parts that needs trade technique, and a badly tied knot makes the rig fail, so it counts as skilled tackle-rigging work.",
+          "skill": "Assembly & Installation",
+          "skill_zh": "组装与安装",
+          "job": "Fishmonger",
+          "job_zh": "渔具店店员",
+          "l2": "Fishing Shop",
+          "l2_zh": "渔具店",
           "l1": "Retail and Consumer Goods"
         }
       ],
@@ -301,6 +345,26 @@
           "job_zh": "理发师",
           "l2": "Barber Shop",
           "l2_zh": "理发店",
+          "l1": "Beauty and Personal Care"
+        },
+        {
+          "video": "v/b75c1f2d.mp4",
+          "poster": "p/b75c1f2d.jpg",
+          "dur": 322,
+          "lv": "hard",
+          "task_id": "nail_art_decoration",
+          "task_zh": "美甲彩绘",
+          "task_en": "Nail art decoration",
+          "desc_zh": "美甲师在UV固化灯旁边，用细笔在固定于棒上的练习甲片上绘制精细的甲油胶细节。",
+          "desc_en": "Nail technician paints fine gel polish details onto practice nail tips held on a stick using a thin brush, working beside a UV curing lamp.",
+          "reason_zh": "整个片段中，工作人员用细笔在小甲片上绘制精确的甲油胶细节。这需要经过训练的技法和稳定的手，出错就要返工。",
+          "reason_en": "For the whole episode the worker uses a fine brush to paint precise gel details on small nail tips. This needs trained technique and a steady hand, and mistakes mean rework.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Nail technician",
+          "job_zh": "美甲师",
+          "l2": "Nail Salon",
+          "l2_zh": "美甲店",
           "l1": "Beauty and Personal Care"
         }
       ],
@@ -487,6 +551,26 @@
           "job_zh": "汽修技师",
           "l2": "Auto Repair",
           "l2_zh": "汽车维修",
+          "l1": "Automotive and Transport"
+        },
+        {
+          "video": "v/23d29b21.mp4",
+          "poster": "p/23d29b21.jpg",
+          "dur": 474,
+          "lv": "hard",
+          "task_id": "bicycle_repair",
+          "task_zh": "自行车维修",
+          "task_en": "Bicycle repair",
+          "desc_zh": "在自行车花鼓上安装后滚筒刹车，连接并调整刹车线，用扳手拧紧后轴螺母。",
+          "desc_en": "Installs a rear roller brake unit on a bicycle hub, connects and adjusts the brake cable, and tightens the rear axle nuts with wrenches.",
+          "reason_zh": "工人把滚筒刹车总成装到后花鼓上，布好刹车线并固定到刹车臂上，然后把车轮装到位，拧紧车轴和刹车臂的紧固件。难点在于刹车本身的安装：刹车线在刹车臂上的固定和张力调整，以及在花鼓上正确就位，这些决定刹车能否正常工作。画面中可以看到用螺丝刀和钳子把刹车线夹紧在刹车臂上，用扳手定位和调整刹车总成，以及固定车轴和刹车固定带。",
+          "reason_en": "The worker fits a roller brake assembly onto the rear hub, routes and anchors the brake cable to the brake arm, then seats the wheel and tightens the axle and brake-arm fasteners. The hard part is the brake installation itself: cable anchoring and tension adjustment on the brake arm and correct seating on the hub, which decide whether the brake works. Frames show the cable being clamped at the brake arm with a screwdriver and pliers, the unit being positioned and adjusted with a wrench, and the axle and brake strap being fastened.",
+          "skill": "Repair & Maintenance",
+          "skill_zh": "维修保养",
+          "job": "Maintenance worker",
+          "job_zh": "维修工",
+          "l2": "Bicycle Repair",
+          "l2_zh": "自行车维修",
           "l1": "Automotive and Transport"
         }
       ],
@@ -691,6 +775,10 @@
         {
           "en": "Craft Studio",
           "zh": "手工艺工作室"
+        },
+        {
+          "en": "Jewelry Handicraft",
+          "zh": "首饰手工"
         }
       ],
       "eps": [
@@ -732,6 +820,26 @@
           "job_zh": "电脑维修技师",
           "l2": "Handcraft Workshop",
           "l2_zh": "手工艺工坊",
+          "l1": "Creative Workshops"
+        },
+        {
+          "video": "v/32fe935c.mp4",
+          "poster": "p/32fe935c.jpg",
+          "dur": 458,
+          "lv": "hard",
+          "task_id": "jewelry_enamel_painting",
+          "task_zh": "首饰珐琅彩绘",
+          "task_en": "Jewelry enamel painting",
+          "desc_zh": "工人用细尖挤料锥将珐琅漆涂到小型花形金属首饰件上，并把完成的工件放到晾干托盘上。",
+          "desc_en": "Worker applies enamel paint from a fine-tipped dispensing cone onto small metal flower-shaped jewelry pieces and places the finished pieces on a drying tray.",
+          "reason_zh": "本片段大部分时间是用精细点涂工具在小型首饰部件上精确点涂珐琅。这需要稳定地控制工具并判断涂覆范围，因此按规则3算作困难的工具作业。",
+          "reason_en": "Most of the episode is precise enamel application with a fine applicator onto small jewelry parts. This needs steady tool control and judgement of paint coverage, so it counts as hard tool work under rule 3.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Painter",
+          "job_zh": "彩绘工",
+          "l2": "Jewelry Handicraft",
+          "l2_zh": "首饰手工",
           "l1": "Creative Workshops"
         }
       ],
@@ -1017,6 +1125,26 @@
           "l2": "Garden Centre",
           "l2_zh": "园艺苗圃",
           "l1": "Agriculture and Farming"
+        },
+        {
+          "video": "v/c40e419e.mp4",
+          "poster": "p/c40e419e.jpg",
+          "dur": 336,
+          "lv": "hard",
+          "task_id": "fruit_tree_grafting",
+          "task_zh": "果树嫁接",
+          "task_en": "Fruit tree grafting",
+          "desc_zh": "工人在山坡果园的幼果树之间走动，用嫁接刀切削接穗，并把它们绑接到树干和枝条上。",
+          "desc_en": "Worker moves between young fruit trees in a hillside orchard, cutting and shaping scions with a grafting knife and binding them onto tree stems and branches.",
+          "reason_zh": "主要活动是嫁接。需要用刀精确切削接穗，对合形成层，并用胶带绑紧。切口或对齐不好会导致嫁接失败，因此需要经过训练的技术和判断力。",
+          "reason_en": "Grafting is the main activity. It needs precise knife cuts on scions, matching the cambium layers, and tight binding with tape. Poor cuts or alignment make the graft fail, so trained technique and judgement are required.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Farmworker",
+          "job_zh": "农场工人",
+          "l2": "Agriculture Farm",
+          "l2_zh": "农业农场",
+          "l1": "Agriculture and Farming"
         }
       ],
       "sites": 5
@@ -1158,6 +1286,46 @@
           "job_zh": "实验员",
           "l2": "Wet Lab",
           "l2_zh": "湿实验室",
+          "l1": "Laboratory / Scientific"
+        },
+        {
+          "video": "v/eb798546.mp4",
+          "poster": "p/eb798546.jpg",
+          "dur": 170,
+          "lv": "hard",
+          "task_id": "lab_sample_preparation_and_storage",
+          "task_zh": "实验样品制备与保存",
+          "task_en": "Lab sample preparation and storage",
+          "desc_zh": "在化学实验台上用注射器和滴管从烧杯中吸取油样，注入小型自动进样瓶并盖好盖子。",
+          "desc_en": "Drawing oil samples from beakers with a syringe and dropper, filling small autosampler vials and capping them at a chemistry lab bench.",
+          "reason_zh": "本段大部分内容是精细的注射器和滴管操作。操作人员将油样转移到小样品瓶中并盖好盖子，需要小心操作，避免污染和洒漏。",
+          "reason_en": "Most of the episode is precise syringe and dropper work. The worker transfers oil samples into small vials and caps them, which takes careful handling to avoid contamination and spills.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Lab technician",
+          "job_zh": "实验员",
+          "l2": "Chemistry Laboratory",
+          "l2_zh": "化学实验室",
+          "l1": "Laboratory / Scientific"
+        },
+        {
+          "video": "v/53765103.mp4",
+          "poster": "p/53765103.jpg",
+          "dur": 478,
+          "lv": "hard",
+          "task_id": "lab_sample_streaking",
+          "task_zh": "样品划线点样",
+          "task_en": "Lab sample streaking",
+          "desc_zh": "实验室研究人员用铅笔在滤纸上做标记，用玻璃移液管将化合物溶液划线涂到滤纸上，并用吹风机吹干涂线。",
+          "desc_en": "Lab researcher marks filter paper with pencil, streaks compound solution onto it with a glass pipette, and dries the streaks with a hair dryer.",
+          "reason_zh": "本片段大部分时间是用移液管将化合物溶液有控制地划线涂到已标记的滤纸上，随后进行有控制的干燥。这是实验技术工作，步骤之间相互依赖，需要精确的工具操作。",
+          "reason_en": "Most of the episode is controlled pipette streaking of compound solution onto marked filter paper, followed by controlled drying. This is lab technique work with several dependent steps that needs precise tool handling.",
+          "skill": "Tool Use & Technical Manipulation",
+          "skill_zh": "工具使用与技术操作",
+          "job": "Lab researcher",
+          "job_zh": "实验室研究员",
+          "l2": "Chemistry Laboratory",
+          "l2_zh": "化学实验室",
           "l1": "Laboratory / Scientific"
         }
       ],
