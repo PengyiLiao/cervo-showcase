@@ -193,6 +193,15 @@ dialog.detail::backdrop { background: rgba(10, 24, 18, .62); backdrop-filter: bl
 .act-list li .t { font: 11.5px/1.9 var(--mono); color: var(--mute); }
 @media (max-width: 900px) { .act { grid-template-columns: minmax(0, 1fr); } }
 
+/* privacy redaction */
+.pfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.pfilter button { font: 500 13px/1 var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; }
+.pfilter button:hover { background: var(--tint-2); }
+.pfilter button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.pfilter button small { font: 400 11px var(--mono); margin-left: 6px; opacity: .75; }
+.cam.pl { background: var(--orange); color: #fff; }
+.pnote { margin-top: 18px; }
+
 /* tasks */
 .panel { background: var(--tint-2); border-radius: var(--radius); padding: 22px 24px; }
 .tablewrap { overflow-x: auto; }
@@ -281,6 +290,7 @@ footer .mark { background: var(--cream); }
       <a href="#tasks"><span class="zh">任务分布</span><span class="en">Tasks</span></a>
       <a href="#difficulty"><span class="zh">难度</span><span class="en">Difficulty</span></a>
       <a href="#pipeline"><span class="zh">处理流程</span><span class="en">Pipeline</span></a>
+      <a href="#privacy"><span class="zh">隐私打码</span><span class="en">Privacy</span></a>
       <a href="#metadata"><span class="zh">Metadata</span><span class="en">Metadata</span></a>
       <a href="#hardware"><span class="zh">设备与交付</span><span class="en">Hardware</span></a>
     </nav>
@@ -492,6 +502,19 @@ footer .mark { background: var(--cream); }
     <p class="note"><span class="zh">阈值都可以按客户的规范调整。另外：时钟没设好的设备，时间按同一天其他录像推算并在 metadata 里写明；室内外、上午下午跨段的录像只在 metadata 里分段，不切开。</span><span class="en">Every threshold can be set to the client's spec. Recordings from a device whose clock was not set get estimated times, flagged in the metadata. Recordings that cross indoor/outdoor or morning/afternoon are segmented in the metadata, not cut.</span></p>
   </section>
 
+  <section id="privacy" class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2><span class="zh">隐私打码</span><span class="en">Privacy redaction</span></h2>
+        <p class="lede"><span class="zh">交付前，我们对第一视角视频做隐私处理。头戴双目相机和两只手腕相机，四路视频里的人脸都会被模糊：旁人、采集员本人、只露出半张的脸、海报和包装上印的脸。有车辆的场景另外模糊车牌。流程是：多个人脸检测模型逐帧检测，把检测结果连成轨迹，AI 复核每一条轨迹；打码后再整段查一遍，导出前做输出检查，拿不准的地方再单独复查。处理后的视频帧数和时间戳与原始录像一致，可以和 IMU 等传感器数据直接对齐。</span><span class="en">Before delivery, every egocentric video goes through privacy redaction. Faces are blurred in all four videos (the stereo head camera and both wrist cameras): bystanders, the person wearing the cameras, partly visible faces, and faces printed on posters or packaging. Licence plates are also blurred in scenes with vehicles. Several face detectors run on every frame, detections are linked into tracks, and an AI reviewer checks each track. Each finished video is then searched again, and an output check runs before export; uncertain spots get a separate review. Frame count and timestamps stay identical to the original recording, so the video still lines up with the IMU and other sensor data.</span></p>
+      </div>
+      <div class="label" id="priv-label"></div>
+    </div>
+    <div class="pfilter" id="priv-filter" role="group" aria-label="Filter"></div>
+    <div class="cards" id="priv-cards"></div>
+    <p class="note pnote" id="priv-note"></p>
+  </section>
+
   <section id="metadata" class="wrap">
     <div class="sec-head">
       <div>
@@ -692,6 +715,22 @@ function render(DATA) {
     dList = list; dIdx = (i + list.length) % list.length;
     const e = dList[dIdx];
     dv.poster = e.poster || ""; dv.src = e.video; dv.play().catch(() => {});
+    if (e.kind === "privacy") {
+      const G = DATA.privacy.groups[e.group];
+      document.getElementById("d-crumb").innerHTML = `${bi("隐私打码", "Privacy redaction")} › ${bi(esc(G.zh), esc(G.en))}`;
+      document.getElementById("d-title").innerHTML = bi(esc(e.zh), esc(e.en));
+      document.getElementById("d-body").innerHTML = `
+        <div class="d-block"><div class="label">${bi("画面里糊了什么", "What is blurred")}</div>${bi(`<p>${esc(e.desc_zh)}</p>`, `<p>${esc(e.desc_en)}</p>`, "div")}</div>
+        <dl class="kv">
+          <dt>${bi("场所", "Venue")}</dt><dd>${bi(esc(e.place_zh), esc(e.place_en))}</dd>
+          <dt>${bi("相机", "Camera")}</dt><dd>${bi(esc(e.cam_zh), esc(e.cam_en))}</dd>
+          <dt>${bi("打码对象", "Redacted")}</dt><dd>${bi(esc(e.what_zh), esc(e.what_en))}</dd>
+          <dt>${bi("时长", "Length")}</dt><dd>${mmss(e.dur)}${bi("（从一段完整录像里截取）", " (excerpt of a longer recording)")}</dd>
+        </dl>
+        <div class="raw"><p>${bi("打码后的视频帧数和时间戳与原始录像一致。网页上的片段缩小了尺寸、去掉了声音。需要样本，可以点右上角「申请样本」。", "The redacted video keeps the original frame count and timestamps. Clips on this page are downscaled and silent. For samples, use Request Sample.")}</p></div>`;
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
     if (e.kind === "hand") {
       document.getElementById("d-crumb").innerHTML = `${bi("手部骨骼标注", "Hand pose annotation")} › ${bi(esc(e.place_zh), esc(e.place_en))}`;
       document.getElementById("d-title").innerHTML = bi(esc(e.zh), esc(e.en));
@@ -731,7 +770,7 @@ function render(DATA) {
     const c = ev.target.closest(".card");
     if (!c) return;
     const kind = c.parentElement.dataset.list;
-    const list = kind === "diff" ? DATA.diff : kind === "hands" ? DATA.hands.clips : listed;
+    const list = kind === "diff" ? DATA.diff : kind === "hands" ? DATA.hands.clips : kind === "privacy" ? (DATA._privShown || []) : listed;
     openDetail(list, Number(c.dataset.i));
   });
   document.getElementById("d-close").addEventListener("click", () => dlg.close());
@@ -820,6 +859,43 @@ function render(DATA) {
     list.addEventListener("click", jump);
     showSeg(0);
     if (io) io.observe(av); else av.src = av.dataset.src;
+  }
+
+  // privacy redaction
+  const PV = DATA.privacy;
+  if (PV) {
+    PV.clips.forEach((c) => { c.kind = "privacy"; });
+    const tag = (c) => `<span class="cam${c.group === "wrist" ? " wr" : c.group === "plate" ? " pl" : ""}">${bi(esc(PV.groups[c.group].tag_zh), esc(PV.groups[c.group].tag_en))}</span>`;
+    const pBox = document.getElementById("priv-cards");
+    const order = ["", "head", "wrist", "plate"];
+    const count = (g) => PV.clips.filter((c) => !g || c.group === g).length;
+    document.getElementById("priv-filter").innerHTML = order.map((g) => {
+      const G = g ? PV.groups[g] : { zh: "全部", en: "All" };
+      return `<button type="button" data-g="${g}">${bi(esc(G.zh), esc(G.en))}<small>${count(g)}</small></button>`;
+    }).join("");
+    function showPriv(g) {
+      document.querySelectorAll("#priv-filter button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === g)));
+      DATA._privShown = PV.clips.filter((c) => !g || c.group === g);
+      pBox.querySelectorAll("video").forEach((v) => io && io.unobserve(v));
+      pBox.innerHTML = DATA._privShown.map((c, i) => `<button type="button" class="card" data-i="${i}">
+        <div class="thumb">
+          <video data-src="${c.video}" ${c.poster ? `poster="${c.poster}" ` : ""}muted loop playsinline preload="none"></video>
+          <span class="dur">${mmss(c.dur)}</span>
+          <span class="where">${bi(esc(c.place_zh), esc(c.place_en))}</span>
+        </div>
+        <div class="t">${tag(c)}<span>${bi(esc(c.zh), esc(c.en))}</span></div>
+        <div class="s">${bi(esc(c.what_zh), esc(c.what_en))}</div>
+      </button>`).join("");
+      pBox.dataset.list = "privacy";
+      watchVideos(pBox);
+    }
+    document.getElementById("priv-filter").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button");
+      if (b) showPriv(b.dataset.g);
+    });
+    showPriv("");
+    document.getElementById("priv-label").innerHTML = bi(`${PV.clips.length} 段样例`, `${PV.clips.length} sample clips`);
+    document.getElementById("priv-note").innerHTML = bi(esc(PV.note_zh), esc(PV.note_en));
   }
 
   // tasks
