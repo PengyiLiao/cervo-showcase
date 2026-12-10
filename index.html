@@ -159,6 +159,40 @@ dialog.detail::backdrop { background: rgba(10, 24, 18, .62); backdrop-filter: bl
 .icon-btn:hover { background: var(--tint-2); }
 @media (max-width: 820px) { .d-grid { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .d-video video { max-height: 50vh; } .d-info { overflow: visible; } }
 
+/* hand pose annotation */
+.hstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--tint-2); border-radius: var(--radius); }
+.hstats > div { padding: 16px 20px 14px; border-right: 1px solid var(--line); }
+.hstats > div:last-child { border-right: 0; }
+.hstats b { display: block; font: 400 30px/1.1 var(--serif); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .hstats { grid-template-columns: 1fr 1fr; }
+  .hstats > div:nth-child(2) { border-right: 0; }
+  .hstats > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .hstats b { font-size: 26px; }
+}
+.hnote { margin: 8px 0 30px; }
+.cam { font: 500 10.5px/1 var(--mono); letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; white-space: nowrap; position: relative; top: -2px; background: var(--tint); color: var(--ink); }
+.cam.wr { background: var(--ink); color: var(--cream); }
+.act-head { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.act { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: start; margin-top: 22px; }
+.act > * { min-width: 0; }
+.act video { width: 100%; border-radius: var(--radius); background: #000; }
+.act-bar { display: flex; gap: 2px; margin-top: 12px; height: 26px; }
+.act-bar button { flex: var(--f) 1 0; min-width: 4px; border: 0; border-radius: 3px; background: var(--tint); cursor: pointer; padding: 0; }
+.act-bar button:hover { background: var(--soft); }
+.act-bar button.on { background: var(--orange); }
+.act-now { background: var(--tint-2); border-radius: var(--radius); padding: 18px 20px; }
+.act-now h4 { font-size: 22px; margin: 6px 0 8px; }
+.act-now p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chips span { font: 11.5px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--ink-2); }
+.act-list { position: relative; list-style: none; margin: 12px 0 0; padding: 0; max-height: 300px; overflow-y: auto; font-size: 13.5px; }
+.act-list li { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.act-list li:hover { background: var(--tint-2); }
+.act-list li.on { background: var(--tint-2); font-weight: 600; }
+.act-list li .t { font: 11.5px/1.9 var(--mono); color: var(--mute); }
+@media (max-width: 900px) { .act { grid-template-columns: minmax(0, 1fr); } }
+
 /* tasks */
 .panel { background: var(--tint-2); border-radius: var(--radius); padding: 22px 24px; }
 .tablewrap { overflow-x: auto; }
@@ -243,6 +277,7 @@ footer .mark { background: var(--cream); }
     <a class="brand" href="#top"><i class="mark" aria-hidden="true"></i><b>Cervo</b><small><span class="zh">案例库</span><span class="en">Case library</span></small></a>
     <nav class="nav" aria-label="Sections">
       <a href="#cases"><span class="zh">案例</span><span class="en">Cases</span></a>
+      <a href="#hands"><span class="zh">手部标注</span><span class="en">Hand pose</span></a>
       <a href="#tasks"><span class="zh">任务分布</span><span class="en">Tasks</span></a>
       <a href="#difficulty"><span class="zh">难度</span><span class="en">Difficulty</span></a>
       <a href="#pipeline"><span class="zh">处理流程</span><span class="en">Pipeline</span></a>
@@ -285,6 +320,67 @@ footer .mark { background: var(--cream); }
         <div class="lib-head"><h3 id="lib-title"></h3><div class="lib-meta" id="lib-meta"></div></div>
         <div class="venues" id="lib-venues"></div>
         <div class="cards" id="lib-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hands" class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2><span class="zh">手部骨骼标注</span><span class="en">Hand pose annotation</span></h2>
+        <p class="lede"><span class="zh">每一帧给出双手各 21 个关节点的 3D 位置和朝向，以及头戴相机的 6 自由度位姿，和原始视频逐帧对齐。下面视频里的骨骼线，是把交付的 3D 标注按相机标定投影回原始鱼眼画面画出来的，没有另外修饰。</span><span class="en">Every frame gets the 3D position and orientation of 21 joints on each hand, plus the 6-DoF pose of the head camera, aligned frame by frame with the raw video. The skeletons in the clips below are the delivered 3D labels projected back onto the original fisheye footage with the camera calibration, with no retouching.</span></p>
+      </div>
+      <div class="label" id="hands-label"></div>
+    </div>
+    <div class="hstats" id="hands-stats"></div>
+    <p class="note hnote" id="hands-note"></p>
+    <div class="cards" id="hand-cards"></div>
+
+    <div class="act-head">
+      <h3><span class="zh">动作分段</span><span class="en">Action segmentation</span></h3>
+      <p class="lede"><span class="zh">一段任务还可以切成带标签的动作步骤：每一步写明起止时间、在做什么、用哪只手、动作阶段、手有没有接触物体、涉及哪些物体。下面是后厨切胡萝卜丝的例子，不到 2 分钟，14 步，播放时同步显示当前这一步；点下面的色条或右边的列表可以跳到那一步。</span><span class="en">A task can also be split into labeled action steps: start and end time, what the hands do, which hand, the motion phase, whether the hand touches an object, and which objects are involved. Below, julienning carrots in a restaurant kitchen: under two minutes, 14 steps, with the current step shown as the video plays. Click the bar or the list to jump to a step.</span></p>
+    </div>
+    <div class="act">
+      <div>
+        <video id="act-video" controls muted loop playsinline preload="none"></video>
+        <div class="act-bar" id="act-bar"></div>
+      </div>
+      <div>
+        <div class="act-now" id="act-now"></div>
+        <ol class="act-list" id="act-list"></ol>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:56px">
+      <div class="panel">
+        <h3><span class="zh">每一帧标注什么</span><span class="en">What each frame carries</span></h3>
+        <dl class="spec">
+          <dt><span class="zh">关节点</span><span class="en">Joints</span></dt><dd><span class="zh">每只手 21 个：手腕 + 每根手指 4 个</span><span class="en">21 per hand: the wrist plus 4 per finger</span></dd>
+          <dt><span class="zh">每个关节</span><span class="en">Per joint</span></dt><dd><span class="zh">3D 位置 + 朝向，共 9 个数（xyz + 6D 旋转）</span><span class="en">3D position and orientation, 9 numbers (xyz + 6-D rotation)</span></dd>
+          <dt><span class="zh">坐标系</span><span class="en">Frames</span></dt><dd><span class="zh">世界坐标；手腕另给一份相机坐标</span><span class="en">World frame; wrists also given in the camera frame</span></dd>
+          <dt><span class="zh">头部</span><span class="en">Head</span></dt><dd><span class="zh">头戴相机每一帧的 6 自由度位姿</span><span class="en">6-DoF pose of the head camera on every frame</span></dd>
+          <dt><span class="zh">帧率</span><span class="en">Rate</span></dt><dd><span class="zh">30 Hz，和视频帧一一对应</span><span class="en">30 Hz, one-to-one with video frames</span></dd>
+          <dt><span class="zh">有效标记</span><span class="en">Validity</span></dt><dd><span class="zh">每只手每一帧一个有效位；手出画或看不清时标为无效，不硬填</span><span class="en">A valid flag per hand per frame; when a hand leaves the view or can't be seen it is marked invalid, not guessed</span></dd>
+          <dt><span class="zh">相机</span><span class="en">Cameras</span></dt><dd><span class="zh">头戴双目，可加左右手腕；每个相机给内参、鱼眼畸变和逐帧外参</span><span class="en">Head stereo, optionally both wrists; intrinsics, fisheye distortion and per-frame extrinsics for every camera</span></dd>
+          <dt><span class="zh">动作分段</span><span class="en">Actions</span></dt><dd><span class="zh">可选：步骤、起止时间、哪只手、动作阶段、是否接触、涉及物体</span><span class="en">Optional: step, start and end, hand, phase, contact, objects</span></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3><span class="zh">每个 episode 交付什么</span><span class="en">What each episode contains</span></h3>
+        <div class="tree">episode_N/
+├─ <span class="zh">头戴左目、右目 MP4</span><span class="en">Head left and right MP4</span>
+├─ <span class="zh">左腕、右腕 MP4（双腕版本）</span><span class="en">Left and right wrist MP4 (wrist version)</span>
+├─ episode_N.json  <span class="c"><span class="zh">任务描述</span><span class="en">task description</span></span>
+└─ episode_N.hdf5
+   ├─ obs/left, obs/right  <span class="c"><span class="zh">双手 21 关节 × 9、有效位、手腕位姿</span><span class="en">21 joints × 9, valid flag, wrist pose</span></span>
+   ├─ obs/camera  <span class="c"><span class="zh">头部相机位姿</span><span class="en">head camera pose</span></span>
+   ├─ obs/video_frame_indices  <span class="c"><span class="zh">每个相机的帧号</span><span class="en">frame index per camera</span></span>
+   └─ <span class="zh">每个相机</span><span class="en">each camera</span>/  <span class="c">intrinsics · distortion · extrinsics</span></div>
+        <ul class="plain">
+          <li><span class="zh">直接用原始鱼眼画面，不去畸变；标注和标定在同一个文件里。</span><span class="en">Labels sit on the original fisheye footage, not undistorted; labels and calibration come in the same file.</span></li>
+          <li><span class="zh">任务切分、metadata 和上面案例库的数据一样处理。</span><span class="en">Task cuts and metadata are handled the same way as in the case library above.</span></li>
+          <li><span class="zh">需要样本文件，点右上角「申请样本」。</span><span class="en">For sample files, use Request Sample at the top right.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -596,6 +692,22 @@ function render(DATA) {
     dList = list; dIdx = (i + list.length) % list.length;
     const e = dList[dIdx];
     dv.poster = e.poster || ""; dv.src = e.video; dv.play().catch(() => {});
+    if (e.kind === "hand") {
+      document.getElementById("d-crumb").innerHTML = `${bi("手部骨骼标注", "Hand pose annotation")} › ${bi(esc(e.place_zh), esc(e.place_en))}`;
+      document.getElementById("d-title").innerHTML = bi(esc(e.zh), esc(e.en));
+      document.getElementById("d-body").innerHTML = `
+        <div class="d-block"><div class="label">${bi("画面里在做什么", "What happens")}</div>${bi(`<p>${esc(e.desc_zh)}</p>`, `<p>${esc(e.desc_en)}</p>`, "div")}</div>
+        <dl class="kv">
+          <dt>${bi("场所", "Venue")}</dt><dd>${bi(esc(e.place_zh), esc(e.place_en))}</dd>
+          <dt>${bi("相机", "Cameras")}</dt><dd>${e.cams === "stereo_wrists" ? bi("头戴双目 + 左右手腕（这里显示头戴左目）", "Head stereo + both wrists (head left eye shown)") : bi("头戴双目（这里显示左目）", "Head stereo (left eye shown)")}</dd>
+          <dt>${bi("标注", "Labels")}</dt><dd>${bi("每帧双手各 21 个关节的 3D 位置和朝向，加头部相机位姿", "3D position and orientation of 21 joints per hand, plus head camera pose, every frame")}</dd>
+          <dt>${bi("时长", "Length")}</dt><dd>${mmss(e.dur)}${e.excerpt ? bi("（这里播放其中一段）", " (excerpt)") : bi("（一个完整任务）", " (one complete task)")}</dd>
+          <dt>${bi("帧数", "Frames")}</dt><dd>${fmt(Math.round(e.dur * 30))}</dd>
+        </dl>
+        <div class="raw"><p>${bi("骨骼线是把交付的 3D 标注按相机标定投影回原始画面画出来的。需要 HDF5 标注文件和视频样本，可以点右上角「申请样本」。", "The skeleton is the delivered 3D annotation projected onto the original footage with the camera calibration. For the HDF5 label files and video samples, use Request Sample.")}</p></div>`;
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
     document.getElementById("d-crumb").innerHTML = `${bi(esc(e._scene.zh), esc(e._scene.l1))} › ${bi(esc(e.l2_zh || e.l2), esc(e.l2))}`;
     document.getElementById("d-title").innerHTML = bi(esc(e.task_zh), esc(e.task_en));
     document.getElementById("d-body").innerHTML = `
@@ -618,7 +730,8 @@ function render(DATA) {
   document.addEventListener("click", (ev) => {
     const c = ev.target.closest(".card");
     if (!c) return;
-    const list = c.parentElement.dataset.list === "diff" ? DATA.diff : listed;
+    const kind = c.parentElement.dataset.list;
+    const list = kind === "diff" ? DATA.diff : kind === "hands" ? DATA.hands.clips : listed;
     openDetail(list, Number(c.dataset.i));
   });
   document.getElementById("d-close").addEventListener("click", () => dlg.close());
@@ -630,6 +743,84 @@ function render(DATA) {
     if (ev.key === "ArrowRight") openDetail(dList, dIdx + 1);
   });
   dlg.addEventListener("close", () => { dv.pause(); dv.removeAttribute("src"); dv.load(); });
+
+  // hand pose annotation
+  const H = DATA.hands;
+  if (H) {
+    const hs = H.stats;
+    document.getElementById("hands-stats").innerHTML = [
+      [fmt(hs.episodes), "个已标注 episode", "annotated episodes"],
+      [`~${fmt(hs.hours)}`, "小时", "hours"],
+      [fmt(hs.tasks), "种任务", "task types"],
+      [fmt(hs.sites), "个场所", "sites"],
+    ].map(([v, zh, en]) => `<div><b>${v}</b><div class="label">${bi(zh, en)}</div></div>`).join("");
+    document.getElementById("hands-note").innerHTML = bi("这几个数字是其中一批已交付手部标注数据的规模。", "These figures describe one delivered batch of hand annotations.");
+    document.getElementById("hands-label").innerHTML = bi(`${H.clips.length} 段样例`, `${H.clips.length} sample clips`);
+    H.clips.forEach((c) => { c.kind = "hand"; });
+    const camTag = (c) => c.cams === "stereo_wrists"
+      ? `<span class="cam wr">${bi("双目 + 双腕", "stereo + wrists")}</span>`
+      : `<span class="cam">${bi("头戴双目", "head stereo")}</span>`;
+    const hBox = document.getElementById("hand-cards");
+    hBox.innerHTML = H.clips.map((c, i) => `<button type="button" class="card" data-i="${i}">
+      <div class="thumb">
+        <video data-src="${c.video}" ${c.poster ? `poster="${c.poster}" ` : ""}muted loop playsinline preload="none"></video>
+        <span class="dur">${mmss(c.dur)}</span>
+        <span class="where">${bi(esc(c.place_zh), esc(c.place_en))}</span>
+      </div>
+      <div class="t">${camTag(c)}<span>${bi(esc(c.zh), esc(c.en))}</span></div>
+      <div class="s">${bi(`${fmt(Math.round(c.dur * 30))} 帧，每帧双手各 21 个关节`, `${fmt(Math.round(c.dur * 30))} frames, 21 joints per hand per frame`)}</div>
+    </button>`).join("");
+    hBox.dataset.list = "hands";
+    watchVideos(hBox);
+
+    // action segmentation demo
+    const A = H.action_demo;
+    const av = document.getElementById("act-video");
+    av.poster = A.poster || "";
+    av.dataset.src = A.video;
+    const SEG = A.segments;
+    const HANDS = { "both-hands": ["双手", "both hands"], "left-hand": ["左手", "left hand"], "right-hand": ["右手", "right hand"] };
+    const PHASE = { position: ["定位", "position"], grasp: ["抓取", "grasp"], insert: ["切入", "insert"], adjust: ["调整", "adjust"],
+      transport: ["搬运", "transport"], inspect: ["检查", "inspect"], wait: ["停顿", "wait"] };
+    const CONTACT = { "in-contact": ["接触物体", "in contact"], "no-contact": ["未接触", "no contact"] };
+    const pair = (m, k) => (m[k] ? bi(m[k][0], m[k][1]) : esc(k));
+    const bar = document.getElementById("act-bar");
+    const list = document.getElementById("act-list");
+    bar.innerHTML = SEG.map((g, i) => `<button type="button" data-i="${i}" style="--f:${(g.e - g.s).toFixed(1)}" title="${esc(g.en)}" aria-label="${esc(g.en)}"></button>`).join("");
+    list.innerHTML = SEG.map((g, i) => `<li data-i="${i}"><span class="t">${mmss(g.s)}–${mmss(g.e)}</span><span>${bi(esc(g.zh), esc(g.en))}</span></li>`).join("");
+    let cur = -1;
+    function showSeg(i) {
+      if (i === cur || i < 0) return;
+      cur = i;
+      const g = SEG[i];
+      bar.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+      list.querySelectorAll("li").forEach((li, k) => li.classList.toggle("on", k === i));
+      const li = list.children[i];
+      list.scrollTop = li.offsetTop - list.clientHeight / 2 + li.clientHeight / 2;
+      document.getElementById("act-now").innerHTML = `
+        <div class="label">${bi(`第 ${i + 1} / ${SEG.length} 步`, `Step ${i + 1} of ${SEG.length}`)} · ${mmss(g.s)}–${mmss(g.e)}</div>
+        <h4>${bi(esc(g.zh), esc(g.en))}</h4>
+        ${bi(`<p>${esc(g.dzh)}</p>`, `<p>${esc(g.den)}</p>`, "div")}
+        <div class="chips"><span>${pair(HANDS, g.hands)}</span><span>${pair(PHASE, g.phase)}</span><span>${pair(CONTACT, g.contact)}</span>${g.objects.map((o) => `<span>${esc(o)}</span>`).join("")}</div>`;
+    }
+    const segAt = (t) => { for (let k = SEG.length - 1; k >= 0; k--) if (t >= SEG[k].s) return k; return 0; };
+    av.addEventListener("timeupdate", () => showSeg(segAt(av.currentTime)));
+    const jump = (ev) => {
+      const el = ev.target.closest("[data-i]");
+      if (!el) return;
+      const i = Number(el.dataset.i);
+      const t = SEG[i].s + 0.05;
+      if (!av.src) av.src = av.dataset.src;
+      if (av.readyState >= 1) av.currentTime = t;
+      else av.addEventListener("loadedmetadata", () => { av.currentTime = t; }, { once: true });
+      showSeg(i);
+      av.play().catch(() => {});
+    };
+    bar.addEventListener("click", jump);
+    list.addEventListener("click", jump);
+    showSeg(0);
+    if (io) io.observe(av); else av.src = av.dataset.src;
+  }
 
   // tasks
   const T = DATA.tasks;

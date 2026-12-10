@@ -1875,5 +1875,411 @@
     }
   ],
   "tree": "episode/\n├─ <span class=\"zh\">头部双目：左目、右目 MP4 + 逐帧时间戳</span><span class=\"en\">Head stereo: left and right MP4 + per-frame timestamps</span>\n├─ <span class=\"zh\">左腕、右腕：MP4 + 逐帧时间戳</span><span class=\"en\">Left and right wrist: MP4 + per-frame timestamps</span>\n├─ <span class=\"zh\">IMU × 3：头部、左腕、右腕</span><span class=\"en\">IMU × 3: head, left wrist, right wrist</span>\n├─ <span class=\"zh\">音频</span><span class=\"en\">Audio</span>\n├─ calibration_camera.yaml, calibration_imu.yaml\n└─ metadata.json",
-  "raw_download": "https://cervo-samples.peterl.workers.dev/d/showcase"
+  "raw_download": "https://cervo-samples.peterl.workers.dev/d/showcase",
+  "hands": {
+    "_说明": "手部骨骼标注这一节的内容。clips 是视频卡片（dur 是秒；cams 写 stereo 表示头戴双目，stereo_wrists 表示头戴双目加左右手腕；excerpt 为 true 表示只放了其中一段）。stats 是一批已交付标注数据的规模。action_demo 是动作分段的例子，segments 里每一步的 s、e 是开始、结束秒数。",
+    "stats": {
+      "episodes": 24123,
+      "hours": 500,
+      "sites": 8,
+      "tasks": 1945
+    },
+    "clips": [
+      {
+        "video": "v/h_herbal_pill.mp4",
+        "poster": "p/h_herbal_pill.jpg",
+        "dur": 14.3,
+        "zh": "手搓药丸",
+        "en": "Hand-rolling an herbal pill",
+        "place_zh": "中药房",
+        "place_en": "Herbal pharmacy",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "双手把一团药膏搓成一粒药丸。掌心和手指一直接触、互相遮挡，是手部标注里最难的一类画面。",
+        "desc_en": "Both hands roll a lump of herbal paste into one pill. Palms and fingers stay in contact and hide each other, which is the hardest kind of footage for hand annotation."
+      },
+      {
+        "video": "v/h_syringe_fill.mp4",
+        "poster": "p/h_syringe_fill.jpg",
+        "dur": 18.5,
+        "zh": "用注射器灌装药液",
+        "en": "Filling a bottle with a syringe",
+        "place_zh": "中药房",
+        "place_en": "Herbal pharmacy",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "一只手拿小瓶，另一只手推注射器，把药液注进瓶里。",
+        "desc_en": "One hand holds a small bottle while the other pushes the syringe plunger to fill it."
+      },
+      {
+        "video": "v/h_tablet_packet.mp4",
+        "poster": "p/h_tablet_packet.jpg",
+        "dur": 23.0,
+        "zh": "把一剂药片包成纸包",
+        "en": "Wrapping a dose of tablets in paper",
+        "place_zh": "中药房",
+        "place_en": "Herbal pharmacy",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "折纸、压边、收口，全靠指尖的细小动作。",
+        "desc_en": "Folding, creasing and closing a paper packet, all with small fingertip movements."
+      },
+      {
+        "video": "v/h_label.mp4",
+        "poster": "p/h_label.jpg",
+        "dur": 28.0,
+        "zh": "手写标签并贴到药瓶上",
+        "en": "Writing and applying a bottle label",
+        "place_zh": "中药房",
+        "place_en": "Herbal pharmacy",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "握笔在标签上写字，再撕下标签贴到瓶身。",
+        "desc_en": "Writes on a label with a pen, then peels it off and sticks it on the bottle."
+      },
+      {
+        "video": "v/h_dental.mp4",
+        "poster": "p/h_dental.jpg",
+        "dur": 32.3,
+        "zh": "用打磨机修整义齿",
+        "en": "Adjusting a denture with a rotary tool",
+        "place_zh": "义齿加工所",
+        "place_en": "Dental lab",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "一只手拿义齿，另一只手拿打磨机，边磨边比对。双手离镜头近、动作小。",
+        "desc_en": "Holds a denture in one hand and a rotary grinder in the other, grinding and checking the fit. Hands are close to the camera and the motions are small."
+      },
+      {
+        "video": "v/h_multimeter.mp4",
+        "poster": "p/h_multimeter.jpg",
+        "dur": 9.5,
+        "zh": "用万用表测电路板",
+        "en": "Probing a circuit board with a multimeter",
+        "place_zh": "电器回收维修站",
+        "place_en": "Appliance recycling and repair yard",
+        "cams": "stereo",
+        "excerpt": true,
+        "desc_zh": "一只手拿着电路板，另一只手拿表笔逐个点测。",
+        "desc_en": "Holds a circuit board in one hand and probes test points with the other."
+      },
+      {
+        "video": "v/h_wire_strip.mp4",
+        "poster": "p/h_wire_strip.jpg",
+        "dur": 10.7,
+        "zh": "剥电线取铜芯",
+        "en": "Stripping a wire to recover copper",
+        "place_zh": "电器回收维修站",
+        "place_en": "Appliance recycling and repair yard",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "双手配合剥掉电线外皮，取出里面的铜芯。",
+        "desc_en": "Both hands work together to strip the insulation and pull out the copper core."
+      },
+      {
+        "video": "v/h_brazing.mp4",
+        "poster": "p/h_brazing.jpg",
+        "dur": 9.5,
+        "zh": "钎焊空调铜管接头",
+        "en": "Brazing a copper pipe joint",
+        "place_zh": "电器回收维修站",
+        "place_en": "Appliance recycling and repair yard",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "一只手拿焊枪，另一只手送焊条，焊接空调铜管。画面里有火焰和强光。",
+        "desc_en": "One hand holds the torch and the other feeds the brazing rod into an air-conditioner pipe joint, with flame and glare in the frame."
+      },
+      {
+        "video": "v/h_mortar.mp4",
+        "poster": "p/h_mortar.jpg",
+        "dur": 40.0,
+        "zh": "用抹子收砂浆边",
+        "en": "Smoothing a mortar edge with a trowel",
+        "place_zh": "装修工地",
+        "place_en": "Renovation site",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "戴着手套干活，手套下的手一样给出完整骨骼。",
+        "desc_en": "The worker wears gloves; the full hand skeleton is still annotated through them."
+      },
+      {
+        "video": "v/h_racket.mp4",
+        "poster": "p/h_racket.jpg",
+        "dur": 44.5,
+        "zh": "剪掉羽毛球拍旧线",
+        "en": "Cutting old strings off a badminton racket",
+        "place_zh": "球拍穿线店",
+        "place_en": "Racket stringing shop",
+        "cams": "stereo",
+        "excerpt": false,
+        "desc_zh": "用剪刀一根根剪断旧线再抽出来，手在球拍网面前后来回。",
+        "desc_en": "Cuts the old strings one by one with scissors and pulls them out, hands moving in front of and behind the string bed."
+      },
+      {
+        "video": "v/h_thread_trim.mp4",
+        "poster": "p/h_thread_trim.jpg",
+        "dur": 9.6,
+        "zh": "剪枕套线头",
+        "en": "Trimming loose threads off a pillowcase",
+        "place_zh": "纺织厂",
+        "place_en": "Textile factory",
+        "cams": "stereo_wrists",
+        "excerpt": false,
+        "desc_zh": "一只手扶布，另一只手拿小剪刀剪线头。这一批同时录了左右手腕相机，同一份 3D 标注可以投影到每个相机里。",
+        "desc_en": "One hand holds the fabric while the other snips threads. This batch also recorded both wrist cameras, and the same 3D annotation projects into every camera."
+      },
+      {
+        "video": "v/h_sewing.mp4",
+        "poster": "p/h_sewing.jpg",
+        "dur": 8.2,
+        "zh": "用缝纫机缝枕套边",
+        "en": "Sewing a pillowcase edge",
+        "place_zh": "纺织厂",
+        "place_en": "Textile factory",
+        "cams": "stereo_wrists",
+        "excerpt": false,
+        "desc_zh": "双手压住布料往前送，配合缝纫机走线。",
+        "desc_en": "Both hands press and feed the fabric through the sewing machine."
+      }
+    ],
+    "action_demo": {
+      "video": "v/h_kitchen_actions.mp4",
+      "poster": "p/h_kitchen_actions.jpg",
+      "dur": 105,
+      "zh": "后厨切胡萝卜丝",
+      "en": "Julienning carrots in a restaurant kitchen",
+      "segments": [
+        {
+          "s": 0.0,
+          "e": 4.0,
+          "en": "trim carrot top",
+          "zh": "切掉胡萝卜顶部",
+          "den": "The left hand stabilizes the carrot while the right hand lifts the cleaver and cuts off the leafy top end, separating the trimmed top from the main carrot.",
+          "dzh": "左手扶住胡萝卜，右手拿起菜刀切掉带蒂的顶部，使顶部和主体分离。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot",
+            "carrot top",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 4.0,
+          "e": 12.0,
+          "en": "cut carrot into sections",
+          "zh": "将胡萝卜切成短段",
+          "den": "The left hand repositions the trimmed carrot while the right hand makes several downward cuts, dividing the carrot into multiple shorter cylindrical pieces on the board.",
+          "dzh": "左手不断调整胡萝卜位置，右手多次下刀，把胡萝卜切成多个较短的圆柱形小段。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 12.0,
+          "e": 14.0,
+          "en": "move pieces aside",
+          "zh": "把切块移到一旁",
+          "den": "Using the cleaver and left hand, the person gathers some carrot chunks and transfers them toward the white plate on the left, clearing space on the board.",
+          "dzh": "操作者配合左手和菜刀，将部分胡萝卜段收拢并移到左侧白盘附近，为后续切丝腾出空间。",
+          "hands": "both-hands",
+          "phase": "transport",
+          "contact": "in-contact",
+          "objects": [
+            "carrot pieces",
+            "cleaver",
+            "plate",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 14.0,
+          "e": 28.0,
+          "en": "slice planks",
+          "zh": "切成薄片",
+          "den": "The left hand holds one carrot section steady while the right hand repeatedly slices it lengthwise into thin flat planks, creating a stacked set of orange sheets.",
+          "dzh": "左手固定一段胡萝卜，右手沿长度方向反复下刀，将其切成一叠较薄的片状胡萝卜板。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot section",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 28.0,
+          "e": 34.0,
+          "en": "restack slices",
+          "zh": "整理并叠放薄片",
+          "den": "The person lifts and aligns the sliced carrot planks with the left hand while holding the cleaver in the right hand, arranging the stack for julienne cutting.",
+          "dzh": "操作者左手拿起并对齐胡萝卜薄片，右手持刀待命，把薄片整理成适合切丝的整齐叠层。",
+          "hands": "both-hands",
+          "phase": "adjust",
+          "contact": "in-contact",
+          "objects": [
+            "carrot planks",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 34.0,
+          "e": 52.0,
+          "en": "julienne carrot",
+          "zh": "将胡萝卜切丝",
+          "den": "The left hand pins the stacked carrot planks while the right hand performs a series of close parallel cuts, turning the planks into many thin matchstick-like carrot strips.",
+          "dzh": "左手压稳叠好的胡萝卜薄片，右手连续进行密集的平行切割，把薄片改刀切成大量细长的胡萝卜丝。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot planks",
+            "carrot strips",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 52.0,
+          "e": 56.0,
+          "en": "gather cut strips",
+          "zh": "归拢切好的胡萝卜丝",
+          "den": "After finishing the julienne, the person uses the cleaver and left hand to neaten and gather the carrot strips into a pile near the center-right of the board.",
+          "dzh": "切丝完成后，操作者用菜刀配合左手把胡萝卜丝整理并归拢成一堆，集中在砧板中右部。",
+          "hands": "both-hands",
+          "phase": "adjust",
+          "contact": "in-contact",
+          "objects": [
+            "carrot strips",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 56.0,
+          "e": 57.4,
+          "en": "finish plating previous carrot strips",
+          "zh": "完成上一批胡萝卜丝装盘",
+          "den": "The worker finishes moving the previously cut carrot strips from the cutting board to the white plate before starting the next carrot section.",
+          "dzh": "操作者先把上一批已经切好的胡萝卜丝从砧板移到白盘中，然后再开始处理下一段胡萝卜。",
+          "hands": "both-hands",
+          "phase": "transport",
+          "contact": "in-contact",
+          "objects": [
+            "carrot strips",
+            "plate",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 57.4,
+          "e": 59.2,
+          "en": "position a new carrot section",
+          "zh": "摆放新的胡萝卜段",
+          "den": "The worker retrieves a new carrot section and positions it on the green cutting board while preparing the cleaver for the next cuts.",
+          "dzh": "操作者拿取一段新的胡萝卜并摆到绿色砧板上，同时调整菜刀，为下一步切割做准备。",
+          "hands": "both-hands",
+          "phase": "position",
+          "contact": "in-contact",
+          "objects": [
+            "carrot section",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 59.2,
+          "e": 70.0,
+          "en": "slice carrot into thin planks",
+          "zh": "将胡萝卜切成薄片",
+          "den": "The left hand stabilizes the carrot section while the right hand repeatedly slices it lengthwise into thin, flat carrot planks.",
+          "dzh": "左手固定胡萝卜段，右手反复沿长度方向下刀，将胡萝卜切成薄而平的片状胡萝卜板。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot section",
+            "carrot planks",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 70.0,
+          "e": 79.7,
+          "en": "align and restack carrot planks",
+          "zh": "整理并叠齐胡萝卜薄片",
+          "den": "The worker gathers the sliced carrot planks, aligns their edges, and restacks them into a compact pile suitable for julienne cutting.",
+          "dzh": "操作者收拢切好的胡萝卜薄片，对齐薄片边缘，并将它们叠成紧凑的一摞，为切丝做准备。",
+          "hands": "both-hands",
+          "phase": "adjust",
+          "contact": "in-contact",
+          "objects": [
+            "carrot planks",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 79.7,
+          "e": 99.7,
+          "en": "julienne the stacked carrot planks",
+          "zh": "将叠好的胡萝卜薄片切丝",
+          "den": "The left hand holds and advances the stacked carrot planks while the right hand makes close parallel cuts, turning the stack into fine julienne strips.",
+          "dzh": "左手压稳并向前推送叠好的胡萝卜薄片，右手连续进行密集的平行切割，把薄片切成细胡萝卜丝。",
+          "hands": "both-hands",
+          "phase": "insert",
+          "contact": "in-contact",
+          "objects": [
+            "carrot planks",
+            "carrot strips",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 99.7,
+          "e": 103.1,
+          "en": "gather cut strips",
+          "zh": "收拢切好的胡萝卜丝",
+          "den": "Using the left hand, the worker gathers the loose carrot strips into a neater pile on the board while the right hand pauses with the cleaver nearby.",
+          "dzh": "操作者用左手把散开的胡萝卜丝拢成一堆，右手拿着菜刀在旁边停顿，为装盘做准备。",
+          "hands": "left-hand",
+          "phase": "adjust",
+          "contact": "in-contact",
+          "objects": [
+            "carrot strips",
+            "cleaver",
+            "cutting board"
+          ]
+        },
+        {
+          "s": 103.1,
+          "e": 105.0,
+          "en": "transfer carrot strips to plate",
+          "zh": "把胡萝卜丝装盘",
+          "den": "The left hand lifts and moves the cut carrot strips from the board onto the white plate while the right hand holds the cleaver out of the way.",
+          "dzh": "左手把切好的胡萝卜丝从砧板移到白盘中，右手把菜刀移开。",
+          "hands": "left-hand",
+          "phase": "transport",
+          "contact": "in-contact",
+          "objects": [
+            "carrot strips",
+            "plate",
+            "cleaver"
+          ]
+        }
+      ]
+    }
+  }
 }
