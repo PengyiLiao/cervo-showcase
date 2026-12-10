@@ -2404,6 +2404,22 @@
         "desc_en": "A housekeeper squeegees the mirror. Her own face in the reflection stays blurred throughout, while the hands and the squeegee stay sharp."
       },
       {
+        "video": "v/redaction_coffee_counter.mp4",
+        "poster": "p/redaction_coffee_counter.jpg",
+        "dur": 9.4,
+        "group": "head",
+        "zh": "咖啡店吧台出饮品",
+        "en": "Making drinks at a coffee bar",
+        "place_zh": "咖啡店",
+        "place_en": "Coffee shop",
+        "cam_zh": "头戴相机",
+        "cam_en": "Head camera",
+        "what_zh": "同事的脸",
+        "what_en": "Coworkers' faces",
+        "desc_zh": "咖啡师在吧台做冷饮、出杯。吧台里同事走来走去，脸一直被模糊；手和杯子保持清楚。",
+        "desc_en": "A barista makes cold drinks and hands them off at the bar. Coworkers move around behind the counter and their faces stay blurred; the hands and cups stay sharp."
+      },
+      {
         "video": "v/redaction_wrist_computer_repair.mp4",
         "poster": "p/redaction_wrist_computer_repair.jpg",
         "dur": 13.4,
@@ -2498,6 +2514,38 @@
         "what_en": "Face of a person nearby",
         "desc_zh": "在维修台上拆手机。手机在镜头前翻来翻去，旁边人的脸一直被模糊。",
         "desc_en": "Opening a phone at the repair bench. The handset turns in front of the lens while the face of a person nearby stays blurred."
+      },
+      {
+        "video": "v/redaction_wrist_coffee.mp4",
+        "poster": "p/redaction_wrist_coffee.jpg",
+        "dur": 7.7,
+        "group": "wrist",
+        "zh": "咖啡店吧台",
+        "en": "Coffee bar",
+        "place_zh": "咖啡店",
+        "place_en": "Coffee shop",
+        "cam_zh": "左手腕相机",
+        "cam_en": "Left wrist camera",
+        "what_zh": "同事的脸",
+        "what_en": "Coworker's face",
+        "desc_zh": "咖啡师在吧台装机器、准备出杯。手腕相机转来转去，拍到旁边同事时，她的脸被模糊。",
+        "desc_en": "A barista sets up a machine and gets ready to serve. As the wrist camera swings around, a coworker comes into view and her face is blurred."
+      },
+      {
+        "video": "v/redaction_wrist_handcraft.mp4",
+        "poster": "p/redaction_wrist_handcraft.jpg",
+        "dur": 13.0,
+        "group": "wrist",
+        "zh": "葫芦烙画",
+        "en": "Gourd pyrography",
+        "place_zh": "手工坊",
+        "place_en": "Handcraft workshop",
+        "cam_zh": "左手腕相机",
+        "cam_en": "Left wrist camera",
+        "what_zh": "镜头里的人脸",
+        "what_en": "Face in the view",
+        "desc_zh": "照着手机上的样子在葫芦上描字、烙字。手腕相机朝上拍，镜头里的人脸整段被模糊，手和葫芦保持清楚。",
+        "desc_en": "Tracing characters onto a dried gourd from a phone and burning them in. The wrist camera points up; the face in view stays blurred throughout while the hands and the gourd stay sharp."
       },
       {
         "video": "v/redaction_plate_garage.mp4",
