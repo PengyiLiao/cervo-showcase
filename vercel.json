@@ -1,4 +1,6 @@
 {
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/:lang(zh|en)", "destination": "/index.html" }],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/(v|p)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }

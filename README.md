@@ -1,6 +1,11 @@
 # Cervo 第一视角数据展示网站
 
-网址：**https://showcase.cervo-tech.com**
+网址：
+
+- 中文：**https://showcase.cervo-tech.com/zh**
+- 英文：**https://showcase.cervo-tech.com/en**
+
+两个网址是同一个页面，内容只改一处。不带后缀的 https://showcase.cervo-tech.com 仍然能用，会按访客上次的选择或浏览器语言自动进入其中一个。要直接打开某一节，在后面加后缀，例如 `/zh#privacy`。
 
 仓库：https://github.com/PengyiLiao/cervo-showcase
 
@@ -75,9 +80,9 @@
 
 视频文件名以 `h_` 开头，放在 `v/`，封面图放在 `p/`。视频上的骨骼线是用交付的 3D 标注和相机标定投影到原始画面画出来的；换样片时，先确认画面里没有旁人的脸。
 
-### 改「去标识化」这一节
+### 改「去标识化/打码」这一节
 
-这一节在「手部骨骼标注」后面，网页上叫「去标识化 / De-identification」，导航里叫「去标识化 / De-ID」。网址后缀仍是 `#privacy`。数据在 `data.json` 的 `privacy` 里：
+这一节在「手部骨骼标注」后面，中文网页和导航里都叫「去标识化/打码」，英文网页叫「De-identification」，英文导航叫「De-ID」。网址后缀仍是 `#privacy`。数据在 `data.json` 的 `privacy` 里：
 
 - `privacy.groups`：三组的名字和卡片上的小标签，`head`（头戴相机）、`wrist`（手腕相机）、`plate`（车牌）。
 - `privacy.clips`：每张卡片一段。`group` 写上面三组之一；`zh` / `en` 是标题，`place_zh` / `place_en` 是场所类型，`cam_zh` / `cam_en` 是哪个相机，`what_zh` / `what_en` 是卡片下面一行「糊了什么」，`desc_zh` / `desc_en` 是点开后的说明。

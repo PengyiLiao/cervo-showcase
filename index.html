@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Cervo Egocentric Case Library</title>
+<script>
+// The address decides the language: /zh is Chinese, /en is English. The bare domain falls back to
+// the visitor's last choice, then the browser language. Runs before first paint so /en never flashes Chinese.
+(function () {
+  var m = location.pathname.match(/^\/(zh|en)\/?$/), l = m && m[1];
+  if (!l) { try { l = localStorage.getItem("cervo-lang"); } catch (e) {} }
+  if (l !== "zh" && l !== "en") l = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  document.documentElement.dataset.lang = l;
+})();
+</script>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
 /* Visual language: white page, deep forest-green ink and one orange accent from cervo-tech.com,
@@ -72,6 +82,7 @@ section.wrap { padding-top: 88px; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
 .lang button { background: transparent; border: 0; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; color: var(--mute); cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+@media (max-width: 1120px) { .nav { gap: 14px; } }
 @media (max-width: 1020px) { .nav { display: none; } .top-in { justify-content: space-between; } }
 @media (max-width: 560px) { .brand small, .top .btn { display: none; } }
 
@@ -287,7 +298,7 @@ footer .mark { background: var(--cream); }
     <nav class="nav" aria-label="Sections">
       <a href="#cases"><span class="zh">案例</span><span class="en">Cases</span></a>
       <a href="#hands"><span class="zh">手部标注</span><span class="en">Hand pose</span></a>
-      <a href="#privacy"><span class="zh">去标识化</span><span class="en">De-ID</span></a>
+      <a href="#privacy"><span class="zh">去标识化/打码</span><span class="en">De-ID</span></a>
       <a href="#tasks"><span class="zh">任务分布</span><span class="en">Tasks</span></a>
       <a href="#difficulty"><span class="zh">难度</span><span class="en">Difficulty</span></a>
       <a href="#pipeline"><span class="zh">处理流程</span><span class="en">Pipeline</span></a>
@@ -398,7 +409,7 @@ footer .mark { background: var(--cream); }
   <section id="privacy" class="wrap">
     <div class="sec-head">
       <div>
-        <h2><span class="zh">去标识化</span><span class="en">De-identification</span></h2>
+        <h2><span class="zh">去标识化/打码</span><span class="en">De-identification</span></h2>
         <p class="lede"><span class="zh">交付前，我们对第一视角视频做隐私处理。头戴双目相机和两只手腕相机，四路视频里的人脸都会被模糊：旁人、采集员本人、只露出半张的脸、海报和包装上印的脸。有车辆的场景另外模糊车牌。流程是：多个人脸检测模型逐帧检测，把检测结果连成轨迹，AI 复核每一条轨迹；打码后再整段查一遍，导出前做输出检查，拿不准的地方再单独复查。处理后的视频帧数和时间戳与原始录像一致，可以和 IMU 等传感器数据直接对齐。</span><span class="en">Before delivery, every egocentric video goes through privacy redaction. Faces are blurred in all four videos (the stereo head camera and both wrist cameras): bystanders, the person wearing the cameras, partly visible faces, and faces printed on posters or packaging. Licence plates are also blurred in scenes with vehicles. Several face detectors run on every frame, detections are linked into tracks, and an AI reviewer checks each track. Each finished video is then searched again, and an output check runs before export; uncertain spots get a separate review. Frame count and timestamps stay identical to the original recording, so the video still lines up with the IMU and other sensor data.</span></p>
       </div>
       <div class="label" id="priv-label"></div>
@@ -598,12 +609,13 @@ function setLang(l) {
   document.documentElement.dataset.lang = l;
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
+  document.title = l === "zh" ? "Cervo 第一视角数据案例库" : "Cervo Egocentric Case Library";
   try { localStorage.setItem("cervo-lang", l); } catch (e) {}
+  // Keep the address in step, so whatever is copied from the address bar opens in the language on screen.
+  if (/^\/(zh|en)?\/?$/.test(location.pathname)) history.replaceState(history.state, "", "/" + l + location.search + location.hash);
 }
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.set)));
-let startLang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
-try { startLang = localStorage.getItem("cervo-lang") || startLang; } catch (e) {}
-setLang(startLang);
+setLang(document.documentElement.dataset.lang);
 
 // Every clip previews itself: it is fetched the first time it scrolls near the screen,
 // plays muted while visible and pauses once it leaves, so the page never pulls all clips at once.
@@ -717,7 +729,7 @@ function render(DATA) {
     dv.poster = e.poster || ""; dv.src = e.video; dv.play().catch(() => {});
     if (e.kind === "privacy") {
       const G = DATA.privacy.groups[e.group];
-      document.getElementById("d-crumb").innerHTML = `${bi("去标识化", "De-identification")} › ${bi(esc(G.zh), esc(G.en))}`;
+      document.getElementById("d-crumb").innerHTML = `${bi("去标识化/打码", "De-identification")} › ${bi(esc(G.zh), esc(G.en))}`;
       document.getElementById("d-title").innerHTML = bi(esc(e.zh), esc(e.en));
       document.getElementById("d-body").innerHTML = `
         <div class="d-block"><div class="label">${bi("画面里糊了什么", "What is blurred")}</div>${bi(`<p>${esc(e.desc_zh)}</p>`, `<p>${esc(e.desc_en)}</p>`, "div")}</div>
